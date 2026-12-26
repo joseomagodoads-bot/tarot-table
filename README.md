@@ -9,7 +9,13 @@ Jogo de cartas em português para celular e computador. Você escolhe um dos sei
 3. Escolha a próxima carta quando quiser. Uma carta aberta pode ser revista a qualquer momento.
 4. Depois da terceira carta, abra a síntese. Você pode rever as três interpretações ou iniciar uma nova tiragem.
 
-As teclas Tab, Enter e Espaço também permitem jogar. O botão de ondas controla a voz e o alto-falante controla os efeitos. A narração usa o recurso de fala do navegador com preferência por português do Brasil. O timbre depende das vozes disponíveis no aparelho. Se faltar uma voz compatível, a leitura segue em texto. Os quatro efeitos de cartas e sino estão em `public/leitura/sfx/`. O jogo não reproduz os vídeos antigos de fundo.
+As teclas Tab, Enter e Espaço também permitem jogar. O botão de ondas controla a voz e o alto-falante controla os efeitos. Na abertura, toque em **Testar voz** para ouvir uma amostra. Se o navegador oferecer várias vozes em português, selecione uma delas para ouvir a diferença. A escolha vale durante a sessão. O jogo prioriza as vozes brasileiras identificadas como naturais ou aprimoradas. O timbre depende das vozes disponíveis no aparelho. Se faltar uma voz compatível, a leitura segue em texto.
+
+Quando a voz informa a posição das palavras, o jogo narra o parágrafo de uma vez e acompanha cada frase com um destaque. Nos outros aparelhos, a narração segue frase a frase. O convite para puxar a primeira carta espera o fim do embaralhamento. Avançar ou ocultar a página interrompe a fala em andamento.
+
+As 22 cartas saem na posição normal, inclusive na ampliação e na revisão. Em O Enforcado, a figura pendurada pelo pé faz parte da ilustração.
+
+Os quatro efeitos de cartas e sino estão em `public/leitura/sfx/`. O jogo não reproduz os vídeos antigos de fundo.
 
 ## Motor
 

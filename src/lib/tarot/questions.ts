@@ -30,9 +30,9 @@ export const PROFILES: ProfileDef[] = [
     group: "amor",
     subperfis: ["quente_frio", "enrolacao", "crush_silencioso"],
     positions: [
-      "O que existe de verdade",
-      "O que trava a definição",
-      "Para onde isso caminha",
+      "O que existe entre vocês?",
+      "O que falta esclarecer?",
+      "Pra onde isso caminha?",
     ],
     questions: [
       q(
@@ -40,12 +40,12 @@ export const PROFILES: ProfileDef[] = [
         "Me conta, em que pé vocês estão hoje?",
         opt(
           "amor_indefinido.p1.0",
-          "Quente e frio: se aproxima, depois some ou esfria",
+          "Se aproxima, depois some ou esfria",
           1,
           0,
           -2,
           { 18: 3, 10: 2, 12: 2 },
-          "esse vai e vem quente e frio",
+          "essa pessoa se aproxima e depois some",
           { subperfil: "quente_frio" },
         ),
         opt(
@@ -55,7 +55,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           -1,
           { 6: 3, 12: 3, 15: 2 },
-          "essa indefinição que já passou da hora de virar algo real",
+          "a pessoa ainda não assumiu a relação",
           { subperfil: "enrolacao" },
         ),
         opt(
@@ -65,7 +65,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           -2,
           { 2: 3, 0: 2, 17: 2 },
-          "essa dúvida silenciosa sobre o que o outro realmente sente",
+          "você ainda não sabe se o interesse é mútuo",
           { subperfil: "crush_silencioso" },
         ),
       ),
@@ -79,7 +79,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           0,
           { 18: 2, 9: 2, 2: 2 },
-          "o medo de se entregar e ficar sem resposta",
+          "tem medo de se abrir e ficar sem resposta",
           { eixoDor: "medo_rejeicao" },
         ),
         opt(
@@ -89,7 +89,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           1,
           { 15: 3, 11: 2, 8: 2 },
-          "o cansaço de sentir que você investe mais do que recebe",
+          "já se cansou de correr atrás sem saber se vale a pena",
           { eixoDor: "falta_reciprocidade" },
         ),
         opt(
@@ -99,13 +99,13 @@ export const PROFILES: ProfileDef[] = [
           1,
           1,
           { 15: 2, 7: 2, 16: 2 },
-          "a pulga atrás da orelha sobre falta de transparência",
+          "desconfia que tem algo por trás disso",
           { eixoDor: "desconfianca" },
         ),
       ),
       q(
         "amor_indefinido.p3",
-        "Hoje, qual tem sido a sua postura quando o silêncio bate?",
+        "E quando a pessoa fica em silêncio, o que você faz?",
         opt(
           "amor_indefinido.p3.0",
           "Espero a pessoa dar sinal para não parecer carente",
@@ -173,9 +173,9 @@ export const PROFILES: ProfileDef[] = [
     group: "amor",
     subperfis: ["contato_zero", "idas_vindas", "terceira_pessoa"],
     positions: [
-      "O que ainda prende vocês",
-      "O que bloqueia o retorno",
-      "O destino desse ciclo",
+      "O que ainda une vocês?",
+      "O que impede a volta?",
+      "Como fica essa história?",
     ],
     questions: [
       q(
@@ -183,12 +183,12 @@ export const PROFILES: ProfileDef[] = [
         "Como está o contato entre vocês hoje?",
         opt(
           "ex_reconciliacao.p1.0",
-          "Silêncio total / bloqueio ou afastamento recente",
+          "A gente se afastou ou parou de se falar",
           2,
           -1,
           -1,
           { 9: 3, 13: 3, 16: 2 },
-          "esse silêncio pesado depois do afastamento",
+          "vocês se afastaram e quase não se falam",
           { subperfil: "contato_zero" },
         ),
         opt(
@@ -198,7 +198,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           -2,
           { 10: 3, 15: 2, 14: 2 },
-          "esse ciclo de aproximar e afastar que nunca fecha",
+          "vocês vivem entre idas e vindas",
           { subperfil: "idas_vindas" },
         ),
         opt(
@@ -208,7 +208,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           1,
           { 16: 3, 18: 2, 6: 2 },
-          "o peso de lidar com uma possível terceira pessoa nessa história",
+          "talvez essa pessoa já tenha seguido em frente",
           { subperfil: "terceira_pessoa" },
         ),
       ),
@@ -222,7 +222,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           -1,
           { 20: 3, 12: 2, 13: 2 },
-          "a sensação de livro aberto no meio da página",
+          "ainda tem muita coisa por resolver",
           { eixoDor: "apego_passado" },
         ),
         opt(
@@ -232,7 +232,7 @@ export const PROFILES: ProfileDef[] = [
           -2,
           -1,
           { 15: 2, 6: 2, 17: 2 },
-          "a saudade que insiste em idealizar o que foi bom",
+          "tem medo de nunca mais viver algo assim",
           { eixoDor: "medo_rejeicao" },
         ),
         opt(
@@ -242,7 +242,7 @@ export const PROFILES: ProfileDef[] = [
           1,
           1,
           { 11: 3, 16: 2, 8: 2 },
-          "o choque entre a mágoa real e o vínculo que ainda puxa",
+          "ainda pensa na pessoa, mesmo com tanta mágoa",
           { eixoDor: "falta_reciprocidade" },
         ),
       ),
@@ -279,7 +279,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "ex_reconciliacao.p4",
-        "Qual verdade você topa encarar hoje sem filtro?",
+        "O que você mais quer entender sobre o fim dessa relação?",
         opt(
           "ex_reconciliacao.p4.0",
           "Se ainda existe chance real de volta ou é ilusão",
@@ -316,22 +316,22 @@ export const PROFILES: ProfileDef[] = [
     group: "amor",
     subperfis: ["esfriamento", "desequilibrio", "desconfianca"],
     positions: [
-      "A raiz do desgaste",
-      "O que não está sendo dito",
-      "O que salva ou encerra",
+      "O que desgastou a relação?",
+      "O que ficou por dizer?",
+      "O que pode mudar a relação?",
     ],
     questions: [
       q(
         "relacionamento_atual.p1",
-        "Qual é o ponto exato que acendeu o alerta no seu relacionamento?",
+        "O que começou a te preocupar na relação de vocês?",
         opt(
           "relacionamento_atual.p1.0",
-          "Esfriou: rotina pesada, distância ou brigas bobas",
+          "A rotina e as brigas afastaram a gente",
           1,
           0,
           0,
           { 14: 2, 9: 2, 12: 2 },
-          "esse esfriamento que virou rotina pesada",
+          "vocês foram se afastando no dia a dia",
           { subperfil: "esfriamento" },
         ),
         opt(
@@ -341,7 +341,7 @@ export const PROFILES: ProfileDef[] = [
           1,
           1,
           { 11: 3, 8: 2, 4: 2 },
-          "o peso de sustentar o vínculo quase sem retorno",
+          "quase todo o esforço pra ficar junto tem sido seu",
           { subperfil: "desequilibrio" },
         ),
         opt(
@@ -351,7 +351,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           -1,
           { 18: 3, 2: 2, 16: 2 },
-          "a sensação incômoda de que algo não está às claras",
+          "você sente que tem algo mal explicado",
           { subperfil: "desconfianca" },
         ),
       ),
@@ -365,7 +365,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           1,
           { 10: 3, 15: 2, 12: 2 },
-          "as promessas curtas que sempre voltam pro mesmo lugar",
+          "em poucos dias tudo volta a ser como antes",
           { eixoDor: "falta_reciprocidade" },
         ),
         opt(
@@ -375,7 +375,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           -1,
           { 16: 2, 4: 2, 14: 2 },
-          "o desgaste de cada conversa virar campo de defesa",
+          "a conversa acaba em briga ou em silêncio",
           { eixoDor: "sobrecarga" },
         ),
         opt(
@@ -385,13 +385,13 @@ export const PROFILES: ProfileDef[] = [
           -2,
           -1,
           { 12: 3, 2: 2, 8: 2 },
-          "o hábito de engolir o que sente para manter a paz aparente",
+          "guarda o que sente por medo de perder a relação",
           { eixoDor: "medo_errar" },
         ),
       ),
       q(
         "relacionamento_atual.p3",
-        "Lá no fundo, sem culpa: o que você mais quer agora?",
+        "E lá no fundo, o que você mais quer agora?",
         opt(
           "relacionamento_atual.p3.0",
           "Resgatar o que a gente tinha, se ainda tiver jeito",
@@ -412,7 +412,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "relacionamento_atual.p3.2",
-          "Saber se já deu o que tinha que dar e hora de sair",
+          "Saber se chegou a hora de sair da relação",
           2,
           2,
           1,
@@ -459,22 +459,22 @@ export const PROFILES: ProfileDef[] = [
     group: "trabalho",
     subperfis: ["emprego_estagnado", "negocio_travado", "aperto_financeiro"],
     positions: [
-      "Onde o fluxo está travando",
-      "O recurso que você subestima",
-      "O movimento que destrava",
+      "Onde está o aperto?",
+      "O que você subestima?",
+      "Por onde começar?",
     ],
     questions: [
       q(
         "dinheiro_carreira.p1",
-        "Onde está apertando mais no seu trabalho ou financeiro hoje?",
+        "Quando pensa em trabalho e dinheiro, o que mais te preocupa?",
         opt(
           "dinheiro_carreira.p1.0",
-          "Emprego travado: muito esforço e pouco reconhecimento",
+          "Me esforço muito e recebo pouco reconhecimento",
           1,
           -1,
           1,
           { 12: 3, 4: 2, 7: 2 },
-          "esse cansaço de entregar muito num lugar que não te valoriza",
+          "falta reconhecimento pelo seu esforço",
           { subperfil: "emprego_estagnado" },
         ),
         opt(
@@ -484,7 +484,7 @@ export const PROFILES: ProfileDef[] = [
           1,
           0,
           { 1: 3, 3: 2, 10: 2 },
-          "o projeto próprio que pede esforço alto e ainda não destravou",
+          "seu projeto ainda não engrenou",
           { subperfil: "negocio_travado" },
         ),
         opt(
@@ -494,13 +494,13 @@ export const PROFILES: ProfileDef[] = [
           0,
           -1,
           { 15: 2, 16: 2, 11: 2 },
-          "o aperto no caixa que tira o sono e trava as decisões",
+          "o dinheiro anda curto por aí",
           { subperfil: "aperto_financeiro" },
         ),
       ),
       q(
         "dinheiro_carreira.p2",
-        "O que você sente que mais te sabota nesse momento?",
+        "E o que mais te atrapalha neste momento?",
         opt(
           "dinheiro_carreira.p2.0",
           "Faço muita coisa, mas parece que estou patinando",
@@ -508,7 +508,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           -1,
           { 10: 2, 12: 2, 7: 2 },
-          "a sensação de gastar energia sem sair do lugar",
+          "faz muita coisa e parece que não sai do lugar",
           { eixoDor: "estagnacao" },
         ),
         opt(
@@ -518,7 +518,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           0,
           { 15: 3, 14: 2, 4: 2 },
-          "o vazamento constante que impede o dinheiro de firmar",
+          "o dinheiro entra e logo some",
           { eixoDor: "escassez" },
         ),
         opt(
@@ -528,13 +528,13 @@ export const PROFILES: ProfileDef[] = [
           -2,
           1,
           { 0: 3, 9: 2, 8: 2 },
-          "o freio do medo bem na hora de virar a chave",
+          "sabe o que mudar, mas tem medo de errar",
           { eixoDor: "medo_errar" },
         ),
       ),
       q(
         "dinheiro_carreira.p3",
-        "Quanto você topa mudar nos próximos trinta dias?",
+        "O que você toparia mudar no próximo mês?",
         opt(
           "dinheiro_carreira.p3.0",
           "Preciso organizar a casa antes de dar qualquer passo grande",
@@ -546,7 +546,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "dinheiro_carreira.p3.1",
-          "Quero testar uma virada estratégica sem largar tudo",
+          "Quero testar outro caminho sem largar tudo",
           0,
           1,
           1,
@@ -565,7 +565,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "dinheiro_carreira.p4",
-        "Qual resposta vai ter mais valor prático pra você hoje?",
+        "O que você precisa entender pra decidir o próximo passo?",
         opt(
           "dinheiro_carreira.p4.0",
           "O ponto cego que está bloqueando meu dinheiro agora",
@@ -602,9 +602,9 @@ export const PROFILES: ProfileDef[] = [
     group: "decisao_eu",
     subperfis: ["seguranca_vs_salto", "duas_opcoes", "paralisia_medo"],
     positions: [
-      "O peso do caminho conhecido",
-      "A força do caminho novo",
-      "O fator decisivo",
+      "O que pesa se você ficar?",
+      "O que muda se você tentar?",
+      "O que pesa mais na escolha?",
     ],
     questions: [
       q(
@@ -617,7 +617,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           0,
           { 0: 3, 4: 2, 13: 2 },
-          "o dilema clássico entre o seguro apertado e o novo incerto",
+          "é difícil abrir mão da segurança que você tem",
           { subperfil: "seguranca_vs_salto" },
         ),
         opt(
@@ -627,7 +627,7 @@ export const PROFILES: ProfileDef[] = [
           1,
           -1,
           { 6: 3, 11: 3, 2: 2 },
-          "duas portas reais abertas ao mesmo tempo",
+          "você está em dúvida entre dois caminhos",
           { subperfil: "duas_opcoes" },
         ),
         opt(
@@ -637,13 +637,13 @@ export const PROFILES: ProfileDef[] = [
           -2,
           2,
           { 12: 3, 8: 2, 7: 2 },
-          "saber a resposta por dentro e travar na execução",
+          "você sabe o que quer, mas trava na hora de agir",
           { subperfil: "paralisia_medo" },
         ),
       ),
       q(
         "decisao_encruzilhada.p2",
-        "O que mais pesa na sua cabeça quando você pensa em escolher?",
+        "O que torna essa escolha tão difícil?",
         opt(
           "decisao_encruzilhada.p2.0",
           "Pavor de escolher errado e me arrepender depois",
@@ -651,7 +651,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           -1,
           { 18: 2, 11: 2, 9: 2 },
-          "o peso de querer garantia absoluta antes de dar o passo",
+          "tem medo de se arrepender depois",
           { eixoDor: "medo_errar" },
         ),
         opt(
@@ -661,26 +661,26 @@ export const PROFILES: ProfileDef[] = [
           -1,
           0,
           { 5: 3, 15: 2, 6: 2 },
-          "o barulho das expectativas alheias competindo com a sua vontade",
+          "sente a pressão de quem espera algo de você",
           { eixoDor: "sobrecarga" },
         ),
         opt(
           "decisao_encruzilhada.p2.2",
-          "Cansaço de adiar — sinto que o tempo está passando",
+          "Cansei de adiar e ver o tempo passar",
           2,
           1,
           1,
           { 10: 3, 20: 2, 7: 2 },
-          "a urgência de parar de adiar a própria vida",
+          "já cansou de adiar essa decisão",
           { eixoDor: "estagnacao" },
         ),
       ),
       q(
         "decisao_encruzilhada.p3",
-        "Quanto prazo real você tem para bater o martelo?",
+        "Quanto tempo você tem pra decidir?",
         opt(
           "decisao_encruzilhada.p3.0",
-          "É urgente: preciso decidir nos próximos dias",
+          "Preciso decidir nos próximos dias",
           2,
           2,
           1,
@@ -729,7 +729,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "decisao_encruzilhada.p4.2",
-          "Destravar o critério que realmente importa aqui",
+          "Entender o que deve pesar mais na escolha",
           -1,
           1,
           2,
@@ -745,14 +745,14 @@ export const PROFILES: ProfileDef[] = [
     group: "decisao_eu",
     subperfis: ["padrao_repetitivo", "esgotamento", "peso_externo"],
     positions: [
-      "A raiz da trava atual",
-      "O padrão que alimenta o ciclo",
-      "O corte que libera",
+      "O que te faz travar?",
+      "O que se repete?",
+      "O que dá pra deixar ir?",
     ],
     questions: [
       q(
         "autoconhecimento_bloqueio.p1",
-        "Qual dessas sensações descreve melhor a sua fase atual?",
+        "Como você tem se sentido ultimamente?",
         opt(
           "autoconhecimento_bloqueio.p1.0",
           "Mudo o cenário, mas a mesma história se repete",
@@ -760,7 +760,7 @@ export const PROFILES: ProfileDef[] = [
           0,
           1,
           { 10: 3, 15: 2, 20: 2 },
-          "esse padrão teimoso que volta com outros nomes",
+          "essa história se repete mesmo quando tudo muda",
           { subperfil: "padrao_repetitivo" },
         ),
         opt(
@@ -770,7 +770,7 @@ export const PROFILES: ProfileDef[] = [
           -2,
           -2,
           { 9: 3, 12: 3, 18: 2 },
-          "o esgotamento mental que trava até coisas simples",
+          "a cabeça anda tão cheia que até o básico pesa",
           { subperfil: "esgotamento" },
         ),
         opt(
@@ -780,13 +780,13 @@ export const PROFILES: ProfileDef[] = [
           0,
           -1,
           { 16: 2, 15: 2, 2: 3 },
-          "essa sensação nítida de peso externo e drenagem",
+          "o ambiente ao seu redor tem te deixado sem energia",
           { subperfil: "peso_externo" },
         ),
       ),
       q(
         "autoconhecimento_bloqueio.p2",
-        "Onde você sente esse bloqueio bater mais forte?",
+        "Em que momento você sente mais esse bloqueio?",
         opt(
           "autoconhecimento_bloqueio.p2.0",
           "Quando algo começa a dar certo, eu travo",
@@ -794,7 +794,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           1,
           { 15: 3, 12: 2, 18: 2 },
-          "o freio interno que dispara justo na hora de avançar",
+          "trava bem quando as coisas começam a dar certo",
           { eixoDor: "autossabotagem" },
         ),
         opt(
@@ -804,17 +804,17 @@ export const PROFILES: ProfileDef[] = [
           -1,
           0,
           { 8: 2, 14: 3, 4: 2 },
-          "carregar o mundo nas costas e ficar sem bateria para si",
+          "cuida de todo mundo e acaba se deixando por último",
           { eixoDor: "sobrecarga" },
         ),
         opt(
           "autoconhecimento_bloqueio.p2.2",
-          "Falta direção clara — não sei mais o que quero de verdade",
+          "Já nem sei o que quero de verdade",
           1,
           -2,
           -2,
           { 9: 3, 17: 2, 0: 2 },
-          "a neblina que apaga o próximo passo",
+          "já nem sabe ao certo o que quer",
           { eixoDor: "estagnacao" },
         ),
       ),
@@ -841,7 +841,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "autoconhecimento_bloqueio.p3.2",
-          "Ainda não sei — quero que as cartas apontem a raiz",
+          "Ainda não sei. Quero entender de onde isso vem",
           1,
           -1,
           -2,

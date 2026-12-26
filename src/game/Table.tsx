@@ -14,14 +14,13 @@ export function CardArt({
   item: DrawnCard;
   focus?: boolean;
 }) {
-  const upside = item.orientacao === "invertida";
   return (
     <img
-      className={upside ? "art inverted" : "art"}
+      className="art"
       draggable={false}
       data-testid={focus ? "reading-card" : undefined}
       src={assetUrl(ASSETS.card(item.card.id))}
-      alt={item.card.nome + (upside ? ", carta invertida" : "")}
+      alt={item.card.nome}
     />
   );
 }

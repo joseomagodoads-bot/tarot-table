@@ -64,7 +64,8 @@ describe("árvore de 486 caminhos", () => {
         const ids = result.spread.map((item) => item.card.id);
         expect(new Set(ids).size).toBe(3);
         expect(ids.every((id) => id >= 0 && id <= 21)).toBe(true);
-        expect(result.reversedCount).toBeLessThanOrEqual(2);
+        expect(result.reversedCount).toBe(0);
+        expect(result.spread.every((item) => item.orientacao === "normal")).toBe(true);
 
         assertCleanText("openingLine", result.openingLine);
         assertCleanText("shuffleLine", result.shuffleLine);
@@ -193,7 +194,7 @@ describe("reprodutibilidade e variedade", () => {
           seen.add(item.card.id);
           counts.set(item.card.id, (counts.get(item.card.id) ?? 0) + 1);
         }
-        expect(result.reversedCount).toBeLessThanOrEqual(2);
+        expect(result.reversedCount).toBe(0);
       }
       const total = 300;
       for (const [id, count] of counts) {

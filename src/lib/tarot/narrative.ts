@@ -11,7 +11,7 @@ function mirrorAt(vector: PlayerStateVector, index: number): string {
   return (
     vector.mirrorPhrases[index] ??
     vector.mirrorPhrases[0] ??
-    "o que você trouxe"
+    "isso tem ocupado seus pensamentos"
   );
 }
 
@@ -19,7 +19,7 @@ export function buildOpeningLine(
   _profile: ProfileDef,
   vector: PlayerStateVector,
 ): string {
-  return `Antes de embaralhar, lembra do que você me contou sobre ${mirrorAt(vector, 0)}.`;
+  return `Pelo que você me contou, ${mirrorAt(vector, 0)}. Pensa nisso um instante.`;
 }
 
 export function buildShuffleLine(
@@ -27,37 +27,11 @@ export function buildShuffleLine(
   vector: PlayerStateVector,
 ): string {
   return vector.tensao >= 3
-    ? "Respira um pouco. Quando sentir que é a hora, puxe uma carta pra perto de você."
+    ? "Respira um pouco. Quando quiser, puxa uma carta pra perto de você."
     : "Vamos abrir uma carta de cada vez. Qual delas chamou sua atenção primeiro?";
 }
 
-// Completa o título de cada posição como uma frase que pode ser lida em voz alta.
 type Triplet = [string, string, string];
-
-const endings: Record<ProfileId, Triplet> = {
-  amor_indefinido: [" entre vocês?", " dessa história?", " agora?"],
-  ex_reconciliacao: ["?", "?", " depende de vocês dois."],
-  relacionamento_atual: [
-    " pode estar aqui.",
-    " entre vocês?",
-    " essa relação?",
-  ],
-  dinheiro_carreira: [
-    "?",
-    " merece uma segunda olhada.",
-    " pode começar hoje.",
-  ],
-  decisao_encruzilhada: [
-    " aparece aqui.",
-    " está no que ele permite.",
-    " vem por último.",
-  ],
-  autoconhecimento_bloqueio: [
-    " merece atenção.",
-    " fica mais visível agora.",
-    " pode ser pequeno.",
-  ],
-};
 
 export function buildCardReading(
   drawn: DrawnCard,
@@ -66,7 +40,7 @@ export function buildCardReading(
   vector: PlayerStateVector,
   previous?: DrawnCard,
 ): string {
-  const lead = profile.positions[slotIndex] + endings[profile.id][slotIndex];
+  const lead = profile.positions[slotIndex];
   const copy = CARD_TEXTS[drawn.card.id];
   const meaning = copy[profile.group][drawn.orientacao];
 
@@ -76,72 +50,67 @@ export function buildCardReading(
     return `${lead} ${meaning} ${bridge}`;
   }
 
-  return `Você mencionou ${mirrorAt(vector, 1)}. ${lead} ${meaning}`;
+  return `Você me disse que ${mirrorAt(vector, 1)}. ${lead} ${meaning}`;
 }
 
 // A última resposta escolhe um gesto que a pessoa pode experimentar por conta própria.
 const actions: Record<ProfileId, Triplet> = {
   amor_indefinido: [
-    "Repara em quem te procura também nos dias comuns, sem precisar de um favor.",
-    "Se quiser se aproximar, faça um convite simples. Dê espaço pra pessoa responder.",
+    "Repara se a pessoa te procura também nos dias em que não precisa de nada.",
+    "Se quiser se aproximar, faz um convite simples. Dá tempo pra pessoa responder.",
     "Antes de abrir a conversa de novo, deixa o celular de lado e faz algo seu.",
   ],
   ex_reconciliacao: [
-    "Antes de pensar em voltar, procure uma mudança que você consiga descrever com um exemplo.",
-    "Lembra da última discussão? Anote o que cada um pediu e o que ficou sem resposta.",
-    "Escolha uma coisa de que você gostava antes dessa história. Reserve um tempo pra ela.",
+    "Antes de pensar em voltar, tenta lembrar de uma atitude que mudou de verdade.",
+    "Lembra da última discussão? O que cada um pediu e o que ficou sem resposta?",
+    "O que você adorava fazer antes dessa história? Separa um tempo pra isso.",
   ],
   relacionamento_atual: [
-    "Pense no último mês. Que gesto de cada um ainda faz você querer ficar?",
-    "Anote o que aconteceu e depois o que você entendeu daquilo. Onde ficou uma dúvida?",
-    "Se houver espaço pra conversar, comece por um episódio e diga como você se sentiu.",
+    "Pensa no último mês. Que gesto ainda te dá vontade de ficar?",
+    "O que aconteceu de fato? Qual parte você ainda precisa esclarecer?",
+    "Se der pra conversar, começa por um dia específico e conta como você se sentiu.",
   ],
   dinheiro_carreira: [
-    "Revise a última semana. Onde foram parar as horas e o dinheiro que você não viu passar?",
-    "Escolha um sinal de melhora que dê pra medir e marque uma data pra rever sua escolha.",
-    "Qual tarefa trouxe o resultado mais claro esta semana? Reserve tempo pra repetir o teste.",
+    "Pensa na semana passada. Onde você gastou mais tempo ou dinheiro do que esperava?",
+    "O que teria que melhorar pra valer a pena ficar? Marca uma data pra conferir.",
+    "O que mais deu resultado esta semana? Separa um tempo pra fazer isso de novo.",
   ],
   decisao_encruzilhada: [
     "Imagina mais seis meses do jeito que está. Do que você teria que abrir mão?",
-    "Descreva um dia comum depois da mudança. O que você precisaria aprender pra viver esse dia?",
-    "Se pudesse preservar uma coisa só, o que seria? Compare as duas opções por esse critério.",
+    "Imagina um dia comum depois da mudança. O que você precisaria aprender?",
+    "Do que você não abre mão? Qual das duas opções respeita isso?",
   ],
   autoconhecimento_bloqueio: [
-    "Pense na última vez que isso aconteceu. Em que momento você poderia ter agido de outro jeito?",
-    "Anote o que te preocupa e marque só aquilo que depende de você hoje.",
-    "Na próxima vez que perceber esse padrão, faça uma pausa antes de repetir a mesma resposta.",
+    "Lembra da última vez que isso aconteceu? Em que momento dava pra agir diferente?",
+    "Anota o que te preocupa e marca só o que depende de você hoje.",
+    "Da próxima vez que isso acontecer, respira antes de responder como sempre.",
   ],
 };
 
-// O sentido de cada imagem muda quando ela sai invertida.
-const motifs: Record<number, [string, string]> = {
-  0: ["a vontade de começar", "a pressa"],
-  1: ["a iniciativa", "a hesitação"],
-  2: ["a intuição", "a dúvida sobre o que você sente"],
-  3: ["o cuidado", "o desgaste de dar demais"],
-  4: ["os limites", "o excesso de controle"],
-  5: ["os seus valores", "as expectativas dos outros"],
-  6: ["a escolha", "a indecisão"],
-  7: ["o impulso de avançar", "a falta de direção"],
-  8: ["a firmeza", "o cansaço"],
-  9: ["a necessidade de espaço", "o isolamento"],
-  10: ["a mudança de fase", "a repetição"],
-  11: ["o equilíbrio", "a cobrança injusta"],
-  12: ["a pausa", "a espera que se prolonga"],
-  13: ["o fim de uma fase", "a dificuldade de se despedir"],
-  14: ["a paciência", "os extremos"],
-  15: ["o apego", "a chance de se libertar"],
-  16: ["a quebra de uma certeza", "o medo da mudança"],
-  17: ["a esperança", "o desânimo"],
-  18: ["a incerteza", "a dúvida que começa a se desfazer"],
-  19: ["a clareza", "o que ainda falta enxergar"],
-  20: ["o aprendizado", "a culpa"],
-  21: ["a conclusão", "a última pendência"],
+const motifs: Record<number, string> = {
+  0: "a vontade de começar",
+  1: "a iniciativa",
+  2: "a intuição",
+  3: "o cuidado",
+  4: "os limites",
+  5: "os seus valores",
+  6: "a escolha",
+  7: "o impulso de avançar",
+  8: "a firmeza",
+  9: "a necessidade de espaço",
+  10: "a mudança de fase",
+  11: "o equilíbrio",
+  12: "a pausa",
+  13: "o fim de uma fase",
+  14: "a paciência",
+  15: "o apego",
+  16: "o imprevisto",
+  17: "a esperança",
+  18: "a incerteza",
+  19: "a clareza",
+  20: "o aprendizado",
+  21: "a conclusão",
 };
-
-function motif(item: DrawnCard) {
-  return motifs[item.card.id][item.orientacao === "invertida" ? 1 : 0];
-}
 
 export function buildFinalSynthesis(
   spread: DrawnCard[],
@@ -152,14 +121,14 @@ export function buildFinalSynthesis(
     (option) => option.mirror === mirrorAt(vector, 3),
   );
   const action = actions[profile.id][answer] ?? actions[profile.id][0];
-  const [first, second, third] = spread;
-  if (vector.clareza < 0) {
-    return `Você reconhece ${motif(first)} e ${motif(second)} nessa história? A última carta também destaca ${motif(third)}. ${action}`;
-  }
-  if (vector.agencia >= 2) {
-    return `Entre ${motif(first)} e ${motif(second)}, a última carta me convida a olhar de perto ${motif(third)}. ${action}`;
-  }
-  return `Quando junto ${motif(first)} e ${motif(second)}, entendo por que a última carta destaca ${motif(third)}. ${action}`;
+  const [first, second, third] = spread.map(({ card }) => motifs[card.id]);
+  const lead =
+    vector.clareza < 0
+      ? "Olhando as três juntas, eu vejo"
+      : vector.agencia >= 2
+        ? "Pra dar esse passo, leva em conta"
+        : "Eu vejo uma ligação entre";
+  return `${lead} ${first}, ${second} e ${third}. ${action}`;
 }
 
 export function composeNarrative(params: {

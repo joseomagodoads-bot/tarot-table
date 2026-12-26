@@ -4,7 +4,6 @@ import type {
   AnswerIds,
   DrawnCard,
   MajorArcanaMeta,
-  Orientacao,
   PlayerStateVector,
   ProfileId,
 } from "./types";
@@ -31,7 +30,6 @@ export function drawDeterministicSpread(params: {
 
   const chosen: DrawnCard[] = [];
   const usedIds = new Set<number>();
-  let reversedCount = 0;
 
   for (const [slot, fanIndex] of params.pickedFanIndices.entries()) {
     if (!Number.isInteger(fanIndex) || fanIndex < 0 || fanIndex >= FAN_SIZE) {
@@ -85,20 +83,8 @@ export function drawDeterministicSpread(params: {
     }
     const selected = fan[fanIndex % fan.length].card;
 
-    const revProb = Math.min(
-      0.42,
-      Math.max(
-        0.18,
-        0.26 + params.vector.tensao * 0.03 - params.vector.clareza * 0.02,
-      ),
-    );
-    const orientationRoll = mulberry32(fnv1a32(`${seedKey}::${prefix}::${fanIndex}`))();
-    const orientacao: Orientacao =
-      reversedCount < 2 && orientationRoll < revProb ? "invertida" : "normal";
-    if (orientacao === "invertida") reversedCount += 1;
-
     usedIds.add(selected.id);
-    chosen.push({ card: selected, orientacao });
+    chosen.push({ card: selected, orientacao: "normal" });
   }
 
   return chosen;

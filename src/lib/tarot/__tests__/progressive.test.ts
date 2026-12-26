@@ -18,6 +18,8 @@ it("preserva cartas, orientações e falas nos 486 caminhos até a síntese", ()
         const pickedFanIndices = positions.slice(0, count);
         const turn = readNextCard({ ...input, pickedFanIndices });
         assert.deepEqual(turn.spread, full.spread.slice(0, count));
+        assert.ok(turn.spread.every((item) => item.orientacao === "normal"));
+        assert.doesNotMatch([...turn.cardReadings, turn.finalSynthesis].join(" "), /\binvertid[ao]s?\b/i);
         assert.deepEqual(turn.cardReadings, full.cardReadings.slice(0, count));
         assert.equal(turn.finalSynthesis, count === 3 ? full.finalSynthesis : "");
         assert.equal(new Set(turn.spread.map((item) => item.card.id)).size, count);

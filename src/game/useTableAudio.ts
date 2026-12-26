@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { portugueseVoices, voiceKey } from "./narrator";
 import { assetUrl } from "@/lib/tarot/assets";
 
 type Cue = "shuffle" | "draw" | "flip" | "chime";
@@ -12,22 +13,6 @@ function optionalMedia<T>(operation: () => T): T | undefined {
   }
 }
 
-function preferredVoice(voices: SpeechSynthesisVoice[]) {
-  const score = (v: SpeechSynthesisVoice) =>
-    (/^pt[-_]BR/i.test(v.lang) ? 100 : 0) +
-    (/luciana|francisca|thalita|camila|fernanda|maria|vitoria|vitória|female/i.test(
-      v.name,
-    )
-      ? 30
-      : 0) +
-    (/neural|natural|premium|aprimorada|enhanced/i.test(v.name) ? 12 : 0) +
-    (v.localService ? 4 : 0) +
-    (v.default ? 1 : 0);
-  return voices
-    .filter((v) => /^pt([-_]|$)/i.test(v.lang))
-    .sort((a, b) => score(b) - score(a))[0];
-}
-
 // Each phrase is short enough for mobile engines. Keep the utterance alive until
 // the engine finishes, and invalidate every pending callback on a new action.
 export function useTableAudio() {
@@ -35,6 +20,9 @@ export function useTableAudio() {
   const [sound, setSound] = useState(true);
   const [activeLine, setActiveLine] = useState("");
   const [warning, setWarning] = useState("");
+  const [choices, setChoices] = useState<SpeechSynthesisVoice[]>([]);
+  const selectedKey = useRef("");
+  const wordTiming = useRef(new Set<string>());
   const ticket = useRef(0);
   const current = useRef<SpeechSynthesisUtterance | null>(null);
   const clips = useRef(new Map<Cue, HTMLAudioElement>());
@@ -56,7 +44,13 @@ export function useTableAudio() {
   }
 
   useEffect(() => {
-    optionalMedia(() => window.speechSynthesis?.getVoices());
+    const synth = optionalMedia(() => window.speechSynthesis);
+    function refresh() {
+      const all = optionalMedia(() => synth?.getVoices());
+      if (all) setChoices(portugueseVoices(all));
+    }
+    refresh();
+    optionalMedia(() => synth?.addEventListener("voiceschanged", refresh));
     // Preload the four short cues once, ready for the first user gesture.
     for (const cue of ["shuffle", "draw", "flip", "chime"] as const) {
       if (clips.current.has(cue)) continue;
@@ -74,6 +68,7 @@ export function useTableAudio() {
     document.addEventListener("visibilitychange", background);
     return () => {
       document.removeEventListener("visibilitychange", background);
+      optionalMedia(() => synth?.removeEventListener("voiceschanged", refresh));
       window.clearTimeout(hide.current);
       silence();
       stopEffects();
@@ -99,9 +94,19 @@ export function useTableAudio() {
     if (!synth || !window.SpeechSynthesisUtterance) return unavailable();
     const voices = optionalMedia(() => synth.getVoices());
     if (!voices) return unavailable();
-    const selected = preferredVoice(voices);
+    const available = portugueseVoices(voices);
+    const selected =
+      available.find((v) => voiceKey(v) === selectedKey.current) ??
+      available[0];
     if (voices.length && !selected) return unavailable();
-    const lines = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [text];
+    const key = selected ? voiceKey(selected) : "";
+    const phrases = (
+      text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [text]
+    ).map((line) => line.trim());
+    // A voice that actually reports word positions can carry its intonation
+    // across sentences. Other engines need separate utterances for sync.
+    const continuous = key && wordTiming.current.has(key) && text.length <= 220;
+    const lines = continuous ? [text] : [...phrases];
     const next = () => {
       if (id !== ticket.current) return;
       window.clearTimeout(watchdog.current);
@@ -116,8 +121,8 @@ export function useTableAudio() {
         current.current = utterance;
         utterance.lang = selected?.lang || "pt-BR";
         if (selected) utterance.voice = selected;
-        utterance.rate = 0.98;
-        utterance.pitch = 0.98;
+        // Keep the native timbre, including phrasing and question intonation.
+        utterance.rate = 0.96;
         utterance.onstart = () => {
           if (ticket.current !== id || current.current !== utterance) return;
           window.clearTimeout(watchdog.current);
@@ -126,10 +131,29 @@ export function useTableAudio() {
             unavailable,
             Math.max(10000, line.length * 180),
           );
-          setActiveLine(line);
+          setActiveLine(continuous ? phrases[0] : line);
+        };
+        let highlighted = 0;
+        let start = 0;
+        utterance.onboundary = (event) => {
+          if (id !== ticket.current || current.current !== utterance) return;
+          if (event.name !== "word" || event.charIndex <= 0) return;
+          if (key) wordTiming.current.add(key);
+          if (!continuous) return;
+          while (
+            highlighted + 1 < phrases.length &&
+            event.charIndex >= start + phrases[highlighted].length
+          ) {
+            start += phrases[highlighted].length + 1;
+            highlighted++;
+            setActiveLine(phrases[highlighted]);
+          }
         };
         utterance.onend = () => {
-          if (current.current === utterance) next();
+          if (current.current !== utterance) return;
+          if (continuous && highlighted + 1 < phrases.length)
+            wordTiming.current.delete(key);
+          next();
         };
         utterance.onerror = () => {
           if (current.current === utterance) unavailable();
@@ -161,6 +185,11 @@ export function useTableAudio() {
     });
   }
 
+  function chooseVoice(key: string, preview: string) {
+    selectedKey.current = key;
+    setVoice(true);
+    tell(preview, true);
+  }
   function toggleVoice(line: string) {
     setVoice(!voice);
     tell(line, !voice);
@@ -173,6 +202,10 @@ export function useTableAudio() {
   return {
     voice,
     sound,
+    choices,
+    chooseVoice,
+    selected:
+      choices.find((v) => voiceKey(v) === selectedKey.current) ?? choices[0],
     speaking: !!activeLine,
     activeLine,
     warning,

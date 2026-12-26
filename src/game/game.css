@@ -251,9 +251,6 @@ body,
     0 9px 24px #060202a6,
     0 0 0 1px #b796598c;
 }
-.tarot .inverted {
-  transform: rotate(180deg);
-}
 .tarot .zodiac {
   pointer-events: none;
   position: absolute;
@@ -364,15 +361,43 @@ body,
   margin-top: clamp(20px, 4vh, 42px);
   width: min(316px, 94%);
 }
+.tarot .voice-options {
+  width: min(316px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 7px;
+  gap: 9px;
+}
+.tarot .voice-options select {
+  min-width: 0;
+  max-width: 145px;
+  height: 44px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--gold);
+  background: #180d0b;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  padding-inline: 7px;
+  text-overflow: ellipsis;
+}
 .tarot .start-voice {
   display: flex;
+  flex: none;
+  min-width: 44px;
   gap: 8px;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   color: var(--muted);
   font-size: 0.9rem;
-  margin-top: 7px;
+}
+.tarot .start-voice + .start-voice::before {
+  content: "";
+  height: 15px;
+  border-left: 1px solid var(--stroke);
+  margin-inline: 4px 8px;
 }
 .tarot .start-voice svg {
   color: var(--gold);
@@ -965,7 +990,7 @@ body,
     padding-inline: 16px;
     gap: 16px;
   }
-  .tarot .start-voice {
+  .tarot .voice-options {
     margin-top: 3px;
   }
   .tarot .conversation {

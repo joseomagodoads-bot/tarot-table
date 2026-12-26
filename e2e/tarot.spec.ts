@@ -31,6 +31,7 @@ test.beforeEach(async ({ page }) => {
     class Utterance {
       text: string;
       lang = "";
+      voice?: SpeechSynthesisVoice;
       onstart?: () => void;
       onend?: () => void;
       constructor(text: string) {
@@ -43,15 +44,19 @@ test.beforeEach(async ({ page }) => {
     Object.defineProperty(window, "speechSynthesis", {
       value: {
         spoken,
+        selected: [] as string[],
         getVoices: () => [
           { lang: "en-US", name: "English", default: true },
           { lang: "pt-BR", name: "Luciana", localService: true },
+          { lang: "pt-BR", name: "Camila Premium", localService: true },
+          { lang: "pt-BR", name: "Fernanda Natural", localService: false },
         ],
         cancel() {
           generation++;
         },
         speak(line: Utterance) {
           const current = generation;
+          this.selected.push(line.voice?.name ?? "");
           spoken.push(line.lang + " " + line.text);
           line.onstart?.();
           queueMicrotask(() => {
@@ -156,6 +161,9 @@ for (const { name, width, height, hasTouch } of VIEWPORTS) {
           await press(`slot-${slot}`);
           const card = byId("reading-card");
           await onScreen(card);
+          await expect(card).not.toHaveClass(/inverted/);
+          await expect(card).not.toHaveAttribute("alt", /invertid/i);
+          await expect(byId("dialogue-line")).not.toHaveText(/invertid[ao]/i);
           await expect(card).toHaveAttribute(
             "src",
             /^\/leitura\/cards\/\d+\.jpg$/,
@@ -304,4 +312,44 @@ test("bloqueio de áudio e toque curto não interrompem a tiragem", async ({
   await expect(byId("fan-card-2")).toBeEnabled();
   await byId("reset-reading").click();
   await expect(byId("theme-choices")).toBeVisible();
+});
+
+test("prévia usa a melhor voz disponível e respeita a escolha ao jogar", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const voices = page.getByLabel("Escolher voz da leitura");
+  await expect(voices).toBeVisible();
+  await page.getByRole("button", { name: "Testar voz" }).click();
+  const lastVoice = () =>
+    page.evaluate(() =>
+      (
+        window.speechSynthesis as SpeechSynthesis & { selected: string[] }
+      ).selected.at(-1),
+    );
+  expect(await lastVoice()).toBe("Camila Premium");
+  await voices.selectOption({ label: "Fernanda Natural" });
+  expect(await lastVoice()).toBe("Fernanda Natural");
+  await page.getByTestId("sit-down").click();
+  expect(await lastVoice()).toBe("Fernanda Natural");
+  await page.getByTestId("theme-amor_indefinido").click();
+  for (let i = 0; i < 4; i++) {
+    await page
+      .getByTestId("question-choices")
+      .getByRole("button")
+      .first()
+      .click();
+  }
+  const before = await spokenLines(page);
+  await page.getByTestId("shuffle-deck").click();
+  await expect(page.getByTestId("tarot-game")).toHaveAttribute(
+    "data-phase",
+    "shuffle",
+  );
+  expect(await spokenLines(page)).toEqual(before);
+  await expect(page.getByTestId("card-fan")).toBeVisible();
+  await expect
+    .poll(async () => (await spokenLines(page)).at(-1))
+    .toBe("pt-BR Escolha sua primeira carta.");
+  expect(await lastVoice()).toBe("Fernanda Natural");
 });

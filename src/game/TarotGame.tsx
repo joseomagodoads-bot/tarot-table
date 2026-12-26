@@ -11,6 +11,7 @@ import type { AnswerIds, ProfileDef } from "@/lib/tarot/types";
 import { Backs, CardArt, Table, ordinal } from "./Table";
 import { Compass, Icon, Seal, themeIcons } from "./Arcana";
 import { useTableAudio } from "./useTableAudio";
+import { voiceKey } from "./narrator";
 import "./game.css";
 
 const themes = [
@@ -99,6 +100,11 @@ export function TarotGame() {
     step === "deck" ? line + " Toque no baralho para embaralhar." : line;
   const question = profile.questions[answers.length];
   const readingTitle = current?.card.nome;
+  const tell = useRef(audio.tell);
+
+  useEffect(() => {
+    tell.current = audio.tell;
+  }, [audio.tell]);
 
   useEffect(() => {
     if (step !== "shuffle") return;
@@ -112,6 +118,7 @@ export function TarotGame() {
             ? { ...prev, step: "table", line: invitation(0) }
             : prev,
         );
+        tell.current(invitation(0));
       },
       reduced ? 150 : 1320,
     );
@@ -167,7 +174,7 @@ export function TarotGame() {
   }
   function shuffle() {
     audio.play("shuffle");
-    go({ step: "shuffle", line: "" }, invitation(0));
+    go({ step: "shuffle", line: "" });
   }
   function pick(index: number) {
     if (step !== "table" || picks.includes(index) || picks.length >= 3) return;
@@ -348,14 +355,44 @@ export function TarotGame() {
           >
             Sentar à mesa
           </button>
-          <button
-            type="button"
-            className="start-voice"
-            onClick={() => audio.toggleVoice(welcome)}
-          >
-            <Icon name={audio.voice ? "voice" : "silent"} />
-            {audio.voice ? "Com narração" : "Sem narração"}
-          </button>
+          <div className="voice-options">
+            <button
+              type="button"
+              className="start-voice"
+              aria-pressed={audio.voice}
+              onClick={() => audio.toggleVoice(welcome)}
+            >
+              <Icon name={audio.voice ? "voice" : "silent"} />
+              {audio.voice ? "Com narração" : "Sem narração"}
+            </button>
+            {audio.voice && (
+              <>
+                {audio.choices.length > 1 && (
+                  <select
+                    aria-label="Escolher voz da leitura"
+                    value={voiceKey(audio.selected)}
+                    onChange={(e) => audio.chooseVoice(e.target.value, welcome)}
+                  >
+                    {audio.choices.map((voice) => (
+                      <option key={voiceKey(voice)} value={voiceKey(voice)}>
+                        {voice.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <button
+                  className="start-voice"
+                  type="button"
+                  aria-label="Testar voz"
+                  title="Testar voz"
+                  onClick={() => audio.tell(welcome)}
+                >
+                  <Icon name="replay" />
+                  {audio.choices.length <= 1 && "Testar voz"}
+                </button>
+              </>
+            )}
+          </div>
         </section>
       )}
       {(step === "themes" || step === "question") && (
@@ -499,10 +536,7 @@ export function TarotGame() {
           </button>
           <div className="interpretation" data-testid="dialogue">
             <div className="dialogue-heading">
-              <span className="eyebrow">
-                Carta {focus + 1} de 3
-                {current.orientacao === "invertida" ? " · Invertida" : ""}
-              </span>
+              <span className="eyebrow">Carta {focus + 1} de 3</span>
               {replay}
             </div>
             <h2>{readingTitle}</h2>
