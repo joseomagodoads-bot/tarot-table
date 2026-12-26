@@ -1,459 +1,363 @@
 import type { ThemeGroup } from "./types";
 
-type CardCopy = Record<ThemeGroup, { normal: string; invertida: string }>;
+type Pair = [normal: string, invertida: string];
+type CardCopy = Record<ThemeGroup, { normal: string; invertida: string }> & {
+  detail: string;
+};
+
+// A primeira carta chama a atenção para um detalhe da ilustração do baralho.
+function arcano(
+  detail: string,
+  amor: Pair,
+  trabalho: Pair,
+  decisao: Pair,
+): CardCopy {
+  const textos = ([normal, invertida]: Pair) => ({ normal, invertida });
+  return {
+    detail,
+    amor: textos(amor),
+    trabalho: textos(trabalho),
+    decisao_eu: textos(decisao),
+  };
+}
 
 export const CARD_TEXTS: Record<number, CardCopy> = {
-  0: {
-    amor: {
-      normal:
-        "O Louco pede um começo honesto, sem roteiro ensaiado. Nesta história, o salto só vale se os dois pisarem no mesmo chão.",
-      invertida:
-        "O Louco invertido mostra impulso sem chão: alguém quer pular etapas ou fugir da conversa que definiria o vínculo.",
-    },
-    trabalho: {
-      normal:
-        "O Louco abre uma porta nova no trabalho. Há espaço para recomeçar, desde que o salto tenha um mínimo de plano.",
-      invertida:
-        "O Louco invertido avisa contra largar tudo no susto. O impulso existe, mas ainda falta chão para o próximo passo.",
-    },
-    decisao_eu: {
-      normal:
-        "O Louco aponta um começo possível. A escolha pede coragem simples, sem transformar medo em desculpa eterna.",
-      invertida:
-        "O Louco invertido mostra salto mal calculado ou paralisia disfarçada de prudência. Falta um passo pequeno e real.",
-    },
-  },
-  1: {
-    amor: {
-      normal:
-        "O Mago diz que você já tem as palavras. O que falta é usar o que sabe, em vez de esperar um sinal perfeito.",
-      invertida:
-        "O Mago invertido mostra talento travado ou jogo de cena. Alguém fala bonito e entrega pouco.",
-    },
-    trabalho: {
-      normal:
-        "O Mago lembra que a ferramenta já está na sua mão. Resultado agora depende de execução, não de mais teoria.",
-      invertida:
-        "O Mago invertido mostra habilidade parada ou promessa sem entrega. O plano existe e não sai do papel.",
-    },
-    decisao_eu: {
-      normal:
-        "O Mago pede iniciativa. Você já enxerga o movimento; falta transformar intenção em gesto concreto.",
-      invertida:
-        "O Mago invertido mostra poder pessoal bloqueado. Você se diminui ou espera permissão para agir.",
-    },
-  },
-  2: {
-    amor: {
-      normal:
-        "A Sacerdotisa aponta o que não foi dito. O silêncio entre vocês já carrega a resposta que a boca evita.",
-      invertida:
-        "A Sacerdotisa invertida mostra intuição ignorada ou segredo guardado. Você sente mais do que admite.",
-    },
-    trabalho: {
-      normal:
-        "A Sacerdotisa pede escuta fina. Há informação quieta no ambiente que vale mais do que o discurso oficial.",
-      invertida:
-        "A Sacerdotisa invertida mostra dado escondido ou feeling deixado de lado. Não assine nada no escuro.",
-    },
-    decisao_eu: {
-      normal:
-        "A Sacerdotisa pede pausa lúcida. A resposta já está no corpo; falta parar o barulho para ouvi-la.",
-      invertida:
-        "A Sacerdotisa invertida mostra você desconfiando da própria percepção. O recado interno está sendo abafado.",
-    },
-  },
-  3: {
-    amor: {
-      normal:
-        "A Imperatriz pede cuidado palpável: presença, tempo e calor. Promessa sozinha não alimenta este vínculo.",
-      invertida:
-        "A Imperatriz invertida mostra entrega demais ou afeto travado. Alguém cuida e não recebe o mesmo de volta.",
-    },
-    trabalho: {
-      normal:
-        "A Imperatriz fala de fertilidade prática: o que você nutre com constância pode crescer de verdade.",
-      invertida:
-        "A Imperatriz invertida mostra projeto mal nutrido ou esforço espalhado. Falta cuidar do que realmente rende.",
-    },
-    decisao_eu: {
-      normal:
-        "A Imperatriz pede que você se trate com o mesmo cuidado que oferece aos outros. Sem isso, a escolha sai torta.",
-      invertida:
-        "A Imperatriz invertida mostra esgotamento de quem dá demais. A decisão precisa incluir o seu próprio colo.",
-    },
-  },
-  4: {
-    amor: {
-      normal:
-        "O Imperador pede acordo claro, não controle. Amor aqui precisa de combinado, limite e postura.",
-      invertida:
-        "O Imperador invertido mostra rigidez ou falta de limite. Alguém aperta demais ou some da responsabilidade.",
-    },
-    trabalho: {
-      normal:
-        "O Imperador pede estrutura: regra, prazo e dono da tarefa. Sem isso, o esforço se perde no caminho.",
-      invertida:
-        "O Imperador invertido mostra chefia dura demais ou ausência de comando. O caixa sofre com os dois extremos.",
-    },
-    decisao_eu: {
-      normal:
-        "O Imperador pede que você assuma o comando da escolha. Ninguém vai bater o martelo no seu lugar.",
-      invertida:
-        "O Imperador invertido mostra controle excessivo ou medo de se posicionar. A decisão trava na autoridade interna.",
-    },
-  },
-  5: {
-    amor: {
-      normal:
-        "O Hierofante fala de compromisso e do peso do que é 'certo' aos olhos dos outros. Vale separar regra de desejo.",
-      invertida:
-        "O Hierofante invertido mostra regra velha ou pressão externa mandando na relação. O combinado já não serve.",
-    },
-    trabalho: {
-      normal:
-        "O Hierofante aponta método, mentoria e o jogo institucional. Há um caminho formal que ainda pode abrir porta.",
-      invertida:
-        "O Hierofante invertido mostra apego a um modelo antigo. Insistir na regra velha está custando movimento.",
-    },
-    decisao_eu: {
-      normal:
-        "O Hierofante pede que você olhe quais valores são seus e quais foram emprestados. A escolha muda com isso.",
-      invertida:
-        "O Hierofante invertido mostra você obedecendo expectativa alheia. A decisão verdadeira está sendo adiada por medo de julgamento.",
-    },
-  },
-  6: {
-    amor: {
-      normal:
-        "Os Enamorados dizem que isto é escolha, não destino cego. Os dois caminhos ainda estão abertos e pedem honestidade.",
-      invertida:
-        "Os Enamorados invertidos mostram indecisão ou desalinhamento. Querer e escolher não estão no mesmo lugar.",
-    },
-    trabalho: {
-      normal:
-        "Os Enamorados pedem uma escolha de rota. Continuar em cima do muro está custando tempo e dinheiro.",
-      invertida:
-        "Os Enamorados invertidos mostram proposta desalinhada com o que você realmente quer construir.",
-    },
-    decisao_eu: {
-      normal:
-        "Os Enamorados colocam o desejo na mesa. A decisão certa é a que você consegue sustentar depois, não a mais bonita.",
-      invertida:
-        "Os Enamorados invertidos mostram você dividido entre duas lealdades. Sem critério, a escolha vira fuga.",
-    },
-  },
-  7: {
-    amor: {
-      normal:
-        "O Carro pede movimento. Quem quer clareza neste vínculo precisa ir até a conversa, não esperar o outro adivinhar.",
-      invertida:
-        "O Carro invertido mostra direção sem freio ou estagnação. Há pressa demais ou nenhuma saída do lugar.",
-    },
-    trabalho: {
-      normal:
-        "O Carro aponta avanço com foco. Há tração real se você escolher uma direção e parar de puxar para todos os lados.",
-      invertida:
-        "O Carro invertido mostra esforço sem rumo ou atraso na execução. A máquina liga e não sai da garagem.",
-    },
-    decisao_eu: {
-      normal:
-        "O Carro pede que você pegue o volante. A encruzilhada se resolve com movimento dirigido, não com mais ruminação.",
-      invertida:
-        "O Carro invertido mostra vontade de avançar travada por medo ou pressa desordenada. Falta alinhar as rédeas.",
-    },
-  },
-  8: {
-    amor: {
-      normal:
-        "A Força pede pulso calmo. Ciúme e medo não se resolvem no grito; cedem quando alguém segura firme sem humilhar.",
-      invertida:
-        "A Força invertida mostra desgaste e dúvida de si. Você está gastando coragem para aguentar o que já pesa demais.",
-    },
-    trabalho: {
-      normal:
-        "A Força lembra que constância vence o rompante. O resultado vem de pressão firme, não de explosão.",
-      invertida:
-        "A Força invertida mostra cansaço e autocrítica. Você duvida da própria capacidade bem na hora de negociar.",
-    },
-    decisao_eu: {
-      normal:
-        "A Força pede domínio interno. A escolha se sustenta quando você segura o impulso sem se abandonar.",
-      invertida:
-        "A Força invertida mostra você brigando consigo. A trava não é falta de força; é força gasta no lugar errado.",
-    },
-  },
-  9: {
-    amor: {
-      normal:
-        "O Eremita pede espaço para entender. Solidão aqui serve para clarear, não para desaparecer da conversa.",
-      invertida:
-        "O Eremita invertido mostra isolamento defensivo. Alguém se fecha para não ter que dizer a verdade.",
-    },
-    trabalho: {
-      normal:
-        "O Eremita pede revisão quieta. Antes de acelerar, vale olhar o mapa com honestidade e cortar o ruído.",
-      invertida:
-        "O Eremita invertido mostra reclusão que virou fuga. Você se esconde do problema em vez de estudá-lo.",
-    },
-    decisao_eu: {
-      normal:
-        "O Eremita pede um tempo seu, sem plateia. A resposta aparece quando você para de pedir opinião demais.",
-      invertida:
-        "O Eremita invertido mostra isolamento que já não cura. Ficar sozinho virou jeito de não decidir.",
-    },
-  },
-  10: {
-    amor: {
-      normal:
-        "A Roda da Fortuna mostra o ciclo girando. O que estava parado entre vocês voltou a se mexer, para o bem ou para o corte.",
-      invertida:
-        "A Roda invertida mostra repetição teimosa. A mesma cena volta porque ninguém muda a própria resposta.",
-    },
-    trabalho: {
-      normal:
-        "A Roda marca virada de fase. Há movimento no tabuleiro; o ponto é não perder a janela por apego ao formato antigo.",
-      invertida:
-        "A Roda invertida mostra ciclo travado. Você gira no mesmo lugar e chama isso de esforço.",
-    },
-    decisao_eu: {
-      normal:
-        "A Roda lembra que o tempo anda. Adiar também é uma escolha, e ela tem custo.",
-      invertida:
-        "A Roda invertida mostra resistência à mudança. Você espera o ciclo mudar sozinho enquanto repete o mesmo gesto.",
-    },
-  },
-  11: {
-    amor: {
-      normal:
-        "A Justiça pede conversa reta. Sem meia verdade, o vínculo mostra se há equilíbrio ou só conta mal fechada.",
-      invertida:
-        "A Justiça invertida mostra desequilíbrio e verdade adiada. Alguém deve uma explicação e está empurrando.",
-    },
-    trabalho: {
-      normal:
-        "A Justiça pede conta clara: o que entra, o que sai, o que foi combinado. Sem número, a decisão vira achismo.",
-      invertida:
-        "A Justiça invertida mostra acordo torto ou cobrança injusta. Há algo fora de medida no combinado.",
-    },
-    decisao_eu: {
-      normal:
-        "A Justiça pede critério. Pese fato, custo e consequência, sem deixar o medo escrever o veredito.",
-      invertida:
-        "A Justiça invertida mostra você se julgando demais ou evitando o acerto de contas. A verdade está sendo adiada.",
-    },
-  },
-  12: {
-    amor: {
-      normal:
-        "O Enforcado pede outro ângulo. A história parece a mesma, mas muda quando você para de se sacrificar para mantê-la.",
-      invertida:
-        "O Enforcado invertido mostra espera inútil. Você está pendurado numa pausa que já não ensina nada.",
-    },
-    trabalho: {
-      normal:
-        "O Enforcado pede pausa estratégica. Às vezes o avanço vem de olhar o problema de cabeça para baixo.",
-      invertida:
-        "O Enforcado invertido mostra sacrifício sem retorno. Você está pagando um preço alto para manter o que não anda.",
-    },
-    decisao_eu: {
-      normal:
-        "O Enforcado pede suspensão lúcida, não fuga. Olhe a escolha de outro lado antes de se jogar.",
-      invertida:
-        "O Enforcado invertido mostra você travado numa espera que virou hábito. A pausa já passou do ponto.",
-    },
-  },
-  13: {
-    amor: {
-      normal:
-        "A Morte fecha um formato. Não é castigo: é o fim de um jeito antigo de se relacionar que já não cabe.",
-      invertida:
-        "A Morte invertida mostra apego ao que já acabou. Você segura a casca enquanto o miolo já foi embora.",
-    },
-    trabalho: {
-      normal:
-        "A Morte pede encerrar o que não rende. Cortar o morto libera caixa, tempo e atenção.",
-      invertida:
-        "A Morte invertida mostra você adiando um fim necessário. O ciclo velho continua cobrando juros.",
-    },
-    decisao_eu: {
-      normal:
-        "A Morte pede um corte limpo. A escolha nova só entra quando a porta velha fecha de verdade.",
-      invertida:
-        "A Morte invertida mostra resistência em encerrar. Você sabe que acabou e ainda negocia com o fantasma.",
-    },
-  },
-  14: {
-    amor: {
-      normal:
-        "A Temperança pede mistura lenta de dois ritmos. Funciona se ninguém forçar o passo do outro.",
-      invertida:
-        "A Temperança invertida mostra desequilíbrio e impaciência. Um acelera, o outro trava, e o meio some.",
-    },
-    trabalho: {
-      normal:
-        "A Temperança pede dosagem: nem largar tudo, nem se matar de trabalhar sem método.",
-      invertida:
-        "A Temperança invertida mostra excesso ou falta de ritmo. O caixa oscila porque a mão não mede.",
-    },
-    decisao_eu: {
-      normal:
-        "A Temperança pede meio-termo ativo. A escolha boa mistura desejo e limite, sem se anular.",
-      invertida:
-        "A Temperança invertida mostra você oscilando entre tudo ou nada. Falta uma medida possível para hoje.",
-    },
-  },
-  15: {
-    amor: {
-      normal:
-        "O Diabo mostra atração e corrente. Vale separar o que é desejo do que é hábito que prende.",
-      invertida:
-        "O Diabo invertido mostra apego já visível. O padrão tóxico está pronto para o corte, se você quiser ver.",
-    },
-    trabalho: {
-      normal:
-        "O Diabo aponta vício de rota: gasto, medo ou acordo que prende o caixa. Nomear isso já é metade do corte.",
-      invertida:
-        "O Diabo invertido mostra a corrente afrouxando. Dá para sair do padrão, desde que você pare de alimentá-lo.",
-    },
-    decisao_eu: {
-      normal:
-        "O Diabo mostra o que te segura por dentro. A escolha livre começa quando você admite o apego.",
-      invertida:
-        "O Diabo invertido mostra o padrão perdendo força. Ainda puxa, mas já não manda se você não obedecer.",
-    },
-  },
-  16: {
-    amor: {
-      normal:
-        "A Torre derruba o que era fachada. Dói e limpa. O que era falso não se sustenta depois dessa queda.",
-      invertida:
-        "A Torre invertida mostra ruptura adiada. A verdade já está rachando e você tenta segurar o prédio com as mãos.",
-    },
-    trabalho: {
-      normal:
-        "A Torre marca quebra de estrutura. O modelo atual não aguenta; o conserto começa pelo que caiu.",
-      invertida:
-        "A Torre invertida mostra crise empurrada com a barriga. Adiar o impacto só aumenta a conta.",
-    },
-    decisao_eu: {
-      normal:
-        "A Torre pede que você encare o que já não se sustenta. A escolha fica mais simples depois da queda.",
-      invertida:
-        "A Torre invertida mostra você adiando o inevitável. A rachadura já está visível.",
-    },
-  },
-  17: {
-    amor: {
-      normal:
-        "A Estrela traz esperança quieta. Depois do susto, ainda há espaço para curar sem se iludir.",
-      invertida:
-        "A Estrela invertida mostra desânimo e fé enfraquecida. Você parou de acreditar que merece um vínculo limpo.",
-    },
-    trabalho: {
-      normal:
-        "A Estrela aponta recuperação possível. Há um norte, mesmo que o resultado ainda não tenha chegado.",
-      invertida:
-        "A Estrela invertida mostra cansaço de esperar. A visão existe, mas a confiança no próprio rumo baixou.",
-    },
-    decisao_eu: {
-      normal:
-        "A Estrela devolve um fio de clareza. Dá para reorganizar a cabeça sem se cobrar milagre.",
-      invertida:
-        "A Estrela invertida mostra você apagando a própria luz. A trava também mora no desânimo.",
-    },
-  },
-  18: {
-    amor: {
-      normal:
-        "A Lua mostra névoa: medo, imaginação e coisa mal vista. Não decida este vínculo no escuro.",
-      invertida:
-        "A Lua invertida mostra a neblina começando a abrir. A ilusão perde força quando você nomeia o que viu.",
-    },
-    trabalho: {
-      normal:
-        "A Lua avisa contra decidir no achismo. Há dado incompleto, rumor ou medo distorcendo o caixa.",
-      invertida:
-        "A Lua invertida mostra a confusão cedendo. Ainda falta um número ou uma conversa para fechar o quadro.",
-    },
-    decisao_eu: {
-      normal:
-        "A Lua pede cuidado com a própria cabeça. Ansiedade pinta cenário que o fato ainda não confirmou.",
-      invertida:
-        "A Lua invertida mostra a névoa baixando. Dá para separar intuição de medo, se você for devagar.",
-    },
-  },
-  19: {
-    amor: {
-      normal:
-        "O Sol pede o que é bom à luz do dia. Vínculo saudável aparece sem esconderijo e sem jogo de sombra.",
-      invertida:
-        "O Sol invertido mostra clareza atrasada. A verdade existe, mas alguém segura o brilho por medo de ver.",
-    },
-    trabalho: {
-      normal:
-        "O Sol mostra o que funciona quando fica visível. Resultado pede exposição honesta do que você entrega.",
-      invertida:
-        "O Sol invertido mostra reconhecimento atrasado ou brilho contido. Você entrega e não aparece.",
-    },
-    decisao_eu: {
-      normal:
-        "O Sol simplifica. Quando a escolha fica clara, o corpo alivia e o próximo passo aparece.",
-      invertida:
-        "O Sol invertido mostra você adiando a própria clareza. A resposta já está perto e ainda é evitada.",
-    },
-  },
-  20: {
-    amor: {
-      normal:
-        "O Julgamento chama alguém a responder. Se houver perdão, ele precisa ser consciente, não automático.",
-      invertida:
-        "O Julgamento invertido mostra chamado ignorado ou culpa antiga. A conversa decisiva está sendo evitada.",
-    },
-    trabalho: {
-      normal:
-        "O Julgamento pede revisão honesta do que foi plantado. O resultado atual tem causa, não só azar.",
-      invertida:
-        "O Julgamento invertido mostra você fugindo do balanço. Sem olhar o histórico, o erro se repete.",
-    },
-    decisao_eu: {
-      normal:
-        "O Julgamento pede um acerto consigo. A escolha madura começa quando você para de se absolver no automático.",
-      invertida:
-        "O Julgamento invertido mostra culpa velha mandando na decisão. Você se pune em vez de escolher.",
-    },
-  },
-  21: {
-    amor: {
-      normal:
-        "O Mundo fecha o ciclo com peça no lugar. Esta história encontra um ponto de chegada, sem faltar conversa.",
-      invertida:
-        "O Mundo invertido mostra ciclo quase fechado faltando um ajuste. Falta um gesto para encerrar ou consolidar.",
-    },
-    trabalho: {
-      normal:
-        "O Mundo marca conclusão e colheita. O que foi bem feito pode fechar e abrir a próxima etapa.",
-      invertida:
-        "O Mundo invertido mostra trabalho quase pronto emperrado no detalhe final. Falta um ajuste, não um recomeço do zero.",
-    },
-    decisao_eu: {
-      normal:
-        "O Mundo pede integração. A escolha certa é a que fecha um ciclo e devolve você inteiro para o próximo.",
-      invertida:
-        "O Mundo invertido mostra você a um passo de fechar e ainda adiando o ponto final.",
-    },
-  },
+  0: arcano(
+    "Olha o pé dele na beira do precipício. Você daria esse passo hoje?",
+    [
+      "O Louco me lembra a coragem de dizer que gosta de alguém.",
+      "O Louco invertido me faz pensar na pressa de pular a primeira conversa.",
+    ],
+    [
+      "O Louco abre espaço pra testar uma ideia que você ainda guarda só pra si.",
+      "O Louco invertido pede que você calcule o custo de começar de novo.",
+    ],
+    [
+      "O Louco te convida a experimentar algo que você nunca fez.",
+      "O Louco invertido pergunta se a pressa de sair pesou mais que a vontade de ir.",
+    ],
+  ),
+  1: arcano(
+    "Repara nos objetos sobre a mesa. O que você já tem à mão?",
+    [
+      "O Mago te convida a dizer em voz alta o que você ensaiou tantas vezes.",
+      "O Mago invertido pede atenção à distância entre a promessa e o gesto.",
+    ],
+    [
+      "O Mago me faz pensar numa habilidade sua que já poderia virar trabalho.",
+      "O Mago invertido aponta uma ideia que ficou tempo demais no papel.",
+    ],
+    [
+      "O Mago te lembra que a primeira iniciativa pode ser sua.",
+      "O Mago invertido me faz perguntar de quem você espera permissão.",
+    ],
+  ),
+  2: arcano(
+    "Repara nas duas colunas. Entre elas, um instante de silêncio pra se ouvir.",
+    [
+      "A Sacerdotisa me chama a atenção pro que vocês ainda evitam dizer.",
+      "A Sacerdotisa invertida sugere que você deixou uma inquietação de lado.",
+    ],
+    [
+      "A Sacerdotisa sugere ouvir primeiro quem conhece o trabalho por dentro.",
+      "A Sacerdotisa invertida pede uma segunda leitura do que ficou mal explicado.",
+    ],
+    [
+      "A Sacerdotisa pede um minuto longe das opiniões de todo mundo.",
+      "A Sacerdotisa invertida pergunta por que você duvida tanto do que sentiu.",
+    ],
+  ),
+  3: arcano(
+    "Olha o trigo ao redor dela. O que tem crescido com o seu cuidado?",
+    [
+      "A Imperatriz fala de afeto que se percebe no tempo que um dedica ao outro.",
+      "A Imperatriz invertida me faz olhar pra quem cuida de você também.",
+    ],
+    [
+      "A Imperatriz pede atenção ao projeto que já deu os primeiros frutos.",
+      "A Imperatriz invertida aponta o custo de cuidar de muitos projetos de uma vez.",
+    ],
+    [
+      "A Imperatriz quer saber onde o seu bem-estar entra nessa escolha.",
+      "A Imperatriz invertida sugere que sobrou pouco tempo pra você.",
+    ],
+  ),
+  4: arcano(
+    "Repara na mão que segura o cetro. Quem decide até onde ir?",
+    [
+      "O Imperador fala de um acordo que os dois consigam cumprir.",
+      "O Imperador invertido pergunta se os dois têm a mesma liberdade de dizer não.",
+    ],
+    [
+      "O Imperador pede que fique claro quem faz o quê e até quando.",
+      "O Imperador invertido aponta uma responsabilidade que vive mudando de mãos.",
+    ],
+    [
+      "O Imperador te chama a definir o limite que você quer respeitar.",
+      "O Imperador invertido pergunta se você precisa controlar cada detalhe.",
+    ],
+  ),
+  5: arcano(
+    "Vê as chaves cruzadas? Que regra você aprendeu e nunca questionou?",
+    [
+      "O Hierofante pergunta o que compromisso significa pra cada um de vocês.",
+      "O Hierofante invertido chama a atenção pras regras que vieram de fora da relação.",
+    ],
+    [
+      "O Hierofante sugere ouvir quem já passou por uma fase parecida.",
+      "O Hierofante invertido aponta um costume antigo que talvez já tenha perdido a função.",
+    ],
+    [
+      "O Hierofante pede que você escolha um valor seu pra guiar essa decisão.",
+      "O Hierofante invertido pergunta quanto pesa a opinião de quem te criou.",
+    ],
+  ),
+  6: arcano(
+    "Olha as mãos que se encontram. O que você escolheria por vontade própria?",
+    [
+      "Os Enamorados falam da escolha de estar junto que cada um precisa fazer.",
+      "Os Enamorados invertidos sugerem uma diferença entre o que vocês querem agora.",
+    ],
+    [
+      "Os Enamorados me fazem perguntar qual caminho combina com o trabalho que você quer fazer.",
+      "Os Enamorados invertidos perguntam do que você teria de abrir mão nessa proposta.",
+    ],
+    [
+      "Os Enamorados te convidam a imaginar a rotina que vem depois da escolha.",
+      "Os Enamorados invertidos mostram como dói tentar atender a dois desejos opostos.",
+    ],
+  ),
+  7: arcano(
+    "Um cavalo claro, outro escuro. Pra onde você puxaria as rédeas?",
+    [
+      "O Carro sugere puxar conversa se houver abertura dos dois lados.",
+      "O Carro invertido me faz perguntar se vocês estão seguindo no mesmo ritmo.",
+    ],
+    [
+      "O Carro pede um objetivo só pra concentrar o esforço desta semana.",
+      "O Carro invertido indica que suas tarefas podem estar puxando pra lados diferentes.",
+    ],
+    [
+      "O Carro te convida a escolher uma direção e dar o primeiro passo.",
+      "O Carro invertido pede uma pausa pra você conferir a direção que tomou.",
+    ],
+  ),
+  8: arcano(
+    "Vê como ela toca o leão? Dá pra ter firmeza com essa delicadeza.",
+    [
+      "A Força fala da coragem de dizer o que dói sem ferir de volta.",
+      "A Força invertida pergunta até quando você consegue segurar tudo por dentro.",
+    ],
+    [
+      "A Força fala de manter um ritmo que caiba até nos dias difíceis.",
+      "A Força invertida sugere que o cansaço está pesando na avaliação do seu trabalho.",
+    ],
+    [
+      "A Força te dá tempo pra sentir a vontade antes de agir.",
+      "A Força invertida pede atenção ao jeito que você fala consigo quando erra.",
+    ],
+  ),
+  9: arcano(
+    "A lanterna clareia só um pedaço da trilha. O que já dá pra ver?",
+    [
+      "O Eremita sugere um tempo a sós pra entender o que você sente quando a pessoa se afasta.",
+      "O Eremita invertido pergunta quando o silêncio começou a substituir a conversa.",
+    ],
+    [
+      "O Eremita pede um momento sem interrupções pra rever onde o esforço se perde.",
+      "O Eremita invertido me faz pensar no que você vem tentando resolver sem ajuda.",
+    ],
+    [
+      "O Eremita convida você a ouvir a própria resposta antes de pedir outra opinião.",
+      "O Eremita invertido pergunta se ficar a sós ainda ajuda a decidir.",
+    ],
+  ),
+  10: arcano(
+    "Segue o círculo com o olhar. Em que ponto você já esteve antes?",
+    [
+      "A Roda da Fortuna aponta uma mudança no jeito como vocês se procuram.",
+      "A Roda da Fortuna invertida me lembra aquela conversa que sempre termina igual.",
+    ],
+    [
+      "A Roda da Fortuna pede atenção ao que mudou no seu trabalho nos últimos meses.",
+      "A Roda da Fortuna invertida sugere investigar por que o mesmo problema reaparece.",
+    ],
+    [
+      "A Roda da Fortuna lembra que suas opções também mudam com o tempo.",
+      "A Roda da Fortuna invertida chama atenção pra resposta que você repete por hábito.",
+    ],
+  ),
+  11: arcano(
+    "Olha os pratos da balança. O que colocaria de cada lado?",
+    [
+      "A Justiça pede que você compare o que cada um combinou com o que de fato fez.",
+      "A Justiça invertida me faz perguntar quem acaba cedendo toda vez.",
+    ],
+    [
+      "A Justiça pede uma comparação entre o combinado e o que você recebeu.",
+      "A Justiça invertida sugere conferir com calma uma cobrança que te pareceu estranha.",
+    ],
+    [
+      "A Justiça convida você a pesar as duas opções pelo mesmo critério.",
+      "A Justiça invertida pergunta se você cobraria tanto de outra pessoa.",
+    ],
+  ),
+  12: arcano(
+    "Vê como ele se prende à árvore? De outro ângulo, o que você enxergaria?",
+    [
+      "O Enforcado pergunta do que você abriu mão pra manter essa história.",
+      "O Enforcado invertido me faz pensar em quanto tempo você já passou esperando.",
+    ],
+    [
+      "O Enforcado sugere olhar a tarefa pelos olhos de quem recebe seu trabalho.",
+      "O Enforcado invertido pede que você repare nas horas extras que viraram rotina.",
+    ],
+    [
+      "O Enforcado te convida a olhar a situação como se fosse de outra pessoa.",
+      "O Enforcado invertido pergunta o que ainda falta saber pra sair da espera.",
+    ],
+  ),
+  13: arcano(
+    "Olha a luz no horizonte, atrás do cavalo. O que vem depois dessa fase?",
+    [
+      "A Morte fala do fim de uma fase. O jeito de vocês se relacionarem pode mudar.",
+      "A Morte invertida pergunta o que você ainda tenta recuperar do começo dessa história.",
+    ],
+    [
+      "A Morte sugere encerrar uma tarefa que já cumpriu sua função.",
+      "A Morte invertida pergunta quanto tempo vai pra manter um projeto só pelo que já custou.",
+    ],
+    [
+      "A Morte aqui é mudança. Alguma parte da rotina antiga talvez precise acabar.",
+      "A Morte invertida fala da dificuldade de se despedir de algo que foi importante.",
+    ],
+  ),
+  14: arcano(
+    "Acompanha a água entre as taças. Onde cabe um pequeno ajuste?",
+    [
+      "A Temperança pergunta que ritmo deixaria vocês dois à vontade.",
+      "A Temperança invertida sugere um desencontro entre o tempo de um e a urgência do outro.",
+    ],
+    [
+      "A Temperança sugere uma mudança pequena que você consiga manter por uma semana.",
+      "A Temperança invertida pede atenção à alternância entre sobrecarga e pausa forçada.",
+    ],
+    [
+      "A Temperança me faz pensar numa terceira saída entre os dois extremos.",
+      "A Temperança invertida pergunta o que acontece quando você tenta mudar tudo de uma vez.",
+    ],
+  ),
+  15: arcano(
+    "Repara na corrente entre as figuras. Que hábito te prende aqui?",
+    [
+      "O Diabo pergunta o que sobra entre vocês quando a intensidade passa.",
+      "O Diabo invertido sugere que você já percebeu um apego que gostaria de soltar.",
+    ],
+    [
+      "O Diabo chama atenção pra um compromisso que pode estar limitando suas escolhas.",
+      "O Diabo invertido sugere rever uma obrigação que você vinha aceitando por hábito.",
+    ],
+    [
+      "O Diabo te convida a reconhecer o que você tem medo de perder.",
+      "O Diabo invertido mostra uma chance de responder de outro jeito a um velho impulso.",
+    ],
+  ),
+  16: arcano(
+    "Olha onde o raio bateu. O que ficou de pé depois do susto?",
+    [
+      "A Torre aponta o momento em que uma certeza sobre vocês começou a balançar.",
+      "A Torre invertida pergunta qual assunto vocês evitam por medo do que pode mudar.",
+    ],
+    [
+      "A Torre pede que você identifique o que deixou de funcionar no trabalho.",
+      "A Torre invertida chama atenção pro problema que vem ficando pra depois.",
+    ],
+    [
+      "A Torre pergunta o que muda na sua escolha se uma certeza cair por terra.",
+      "A Torre invertida fala do esforço de manter tudo como era antes.",
+    ],
+  ),
+  17: arcano(
+    "Olha a água voltando ao rio. O que te ajuda a recuperar o fôlego?",
+    [
+      "A Estrela fala de confiança voltando aos poucos, nos pequenos gestos.",
+      "A Estrela invertida pergunta como as decepções mudaram o que você espera do amor.",
+    ],
+    [
+      "A Estrela sugere procurar um sinal pequeno de melhora que já dê pra medir.",
+      "A Estrela invertida me faz perguntar quando você perdeu o entusiasmo por esse trabalho.",
+    ],
+    [
+      "A Estrela te convida a lembrar um desejo que ainda faz sentido pra você.",
+      "A Estrela invertida fala de como é difícil imaginar dias melhores quando bate o desânimo.",
+    ],
+  ),
+  18: arcano(
+    "Vê o reflexo na água? O que você viu de fato e o que imaginou depois?",
+    [
+      "A Lua pede cuidado ao tentar adivinhar o que a outra pessoa sente.",
+      "A Lua invertida sugere que você começa a distinguir uma suspeita de um fato.",
+    ],
+    [
+      "A Lua me faz perguntar que informação ainda falta nessa conta.",
+      "A Lua invertida sugere voltar aos números agora que a primeira impressão passou.",
+    ],
+    [
+      "A Lua fala do medo que cresce quando a gente tenta prever tudo.",
+      "A Lua invertida sugere que já dá pra separar parte do receio daquilo que aconteceu.",
+    ],
+  ),
+  19: arcano(
+    "Olha os girassóis. O que você gostaria de ver à luz do dia?",
+    [
+      "O Sol fala da leveza de poder ser você na presença de alguém.",
+      "O Sol invertido pergunta que parte boa dessa história ficou difícil de enxergar.",
+    ],
+    [
+      "O Sol te convida a mostrar um resultado que costuma passar despercebido.",
+      "O Sol invertido pergunta quem sabe o quanto você contribuiu pra esse resultado.",
+    ],
+    [
+      "O Sol pede que você diga em voz alta qual opção te dá mais alegria.",
+      "O Sol invertido pergunta o que torna tão difícil admitir o que você quer.",
+    ],
+  ),
+  20: arcano(
+    "Imagina o som da trombeta. O que você já ouviu e precisa levar a sério?",
+    [
+      "O Julgamento pede que cada um reconheça sua parte no que aconteceu.",
+      "O Julgamento invertido pergunta se a culpa está decidindo por você.",
+    ],
+    [
+      "O Julgamento te convida a rever uma decisão e o resultado que ela trouxe.",
+      "O Julgamento invertido aponta uma lição antiga que talvez valha revisitar.",
+    ],
+    [
+      "O Julgamento pede que você use o que aprendeu na última vez que escolheu.",
+      "O Julgamento invertido questiona se um erro antigo ainda limita suas escolhas.",
+    ],
+  ),
+  21: arcano(
+    "Segue a coroa de folhas. O que falta pra esse círculo se fechar?",
+    [
+      "O Mundo sugere reconhecer o que vocês construíram até aqui e o que ainda querem viver.",
+      "O Mundo invertido aponta uma conversa que ficou pela metade.",
+    ],
+    [
+      "O Mundo pede que você dê um projeto por concluído e reconheça o resultado.",
+      "O Mundo invertido sugere olhar o detalhe que vem atrasando a entrega.",
+    ],
+    [
+      "O Mundo pergunta o que você quer levar dessa experiência pra próxima fase.",
+      "O Mundo invertido me faz pensar na última pendência antes de virar a página.",
+    ],
+  ),
 };
 
 export const INVERSION_NUANCE: Record<string, string> = {
-  bloqueada:
-    "Nesta tiragem ela vem bloqueada: a força da carta está travada e pede que você destrave o que ficou preso.",
-  internalizada:
-    "Nesta tiragem ela vem internalizada: o movimento acontece por dentro, antes de aparecer para os outros.",
-  excesso:
-    "Nesta tiragem ela vem em excesso ou falta: o eixo da carta está desregulado e pede ajuste de dose.",
-  atraso:
-    "Nesta tiragem ela vem atrasada: o que a carta anuncia ainda não chegou no tempo que você queria.",
-  resistencia:
-    "Nesta tiragem ela vem como resistência: há teimosia em manter o formato antigo.",
+  bloqueada: "Que obstáculo você consegue nomear agora?",
+  internalizada: "O que mudou por dentro antes de aparecer por fora?",
+  excesso: "Onde você percebe que passou da medida?",
+  atraso: "O que pode fazer enquanto espera?",
+  resistencia: "De que hábito seria difícil se despedir?",
 };

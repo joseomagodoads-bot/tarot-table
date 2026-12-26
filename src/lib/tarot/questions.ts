@@ -37,7 +37,7 @@ export const PROFILES: ProfileDef[] = [
     questions: [
       q(
         "amor_indefinido.p1",
-        "Me situa rápido: em que pé exatamente vocês estão hoje?",
+        "Me conta, em que pé vocês estão hoje?",
         opt(
           "amor_indefinido.p1.0",
           "Quente e frio: se aproxima, depois some ou esfria",
@@ -71,7 +71,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "amor_indefinido.p2",
-        "Sendo bem honesto(a): o que mais aperta no peito nessa história?",
+        "O que mais aperta no peito quando você pensa nessa história?",
         opt(
           "amor_indefinido.p2.0",
           "Medo de me abrir e descobrir que só eu queria",
@@ -79,7 +79,7 @@ export const PROFILES: ProfileDef[] = [
           -1,
           0,
           { 18: 2, 9: 2, 2: 2 },
-          "o medo de se entregar e ficar falando sozinho(a)",
+          "o medo de se entregar e ficar sem resposta",
           { eixoDor: "medo_rejeicao" },
         ),
         opt(
@@ -139,7 +139,7 @@ export const PROFILES: ProfileDef[] = [
         "O que você precisa sair daqui sabendo hoje?",
         opt(
           "amor_indefinido.p4.0",
-          "Se existe sentimento real ou é só carência/passatempo",
+          "Se existe sentimento real ou é só carência ou passatempo",
           0,
           0,
           -1,
@@ -214,7 +214,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "ex_reconciliacao.p2",
-        "O que ainda te prende nessa história quando você fica sozinho(a)?",
+        "Quando você está a sós, o que ainda te prende a essa história?",
         opt(
           "ex_reconciliacao.p2.0",
           "Sinto que terminou mal resolvido, sem fechamento",
@@ -336,7 +336,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "relacionamento_atual.p1.1",
-          "Sinto que carrego a relação sozinho(a)",
+          "Parece que só eu faço a relação funcionar",
           2,
           1,
           1,
@@ -534,7 +534,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "dinheiro_carreira.p3",
-        "Como está o seu apetite para mexer no tabuleiro nos próximos 30 dias?",
+        "Quanto você topa mudar nos próximos trinta dias?",
         opt(
           "dinheiro_carreira.p3.0",
           "Preciso organizar a casa antes de dar qualquer passo grande",
@@ -555,7 +555,7 @@ export const PROFILES: ProfileDef[] = [
         ),
         opt(
           "dinheiro_carreira.p3.2",
-          "Estou pronto(a) para cortar o que não dá retorno e arriscar",
+          "Quero cortar o que não dá retorno e arriscar",
           1,
           2,
           2,
@@ -609,7 +609,7 @@ export const PROFILES: ProfileDef[] = [
     questions: [
       q(
         "decisao_encruzilhada.p1",
-        "Qual é o formato dessa encruzilhada na sua frente hoje?",
+        "Que decisão você precisa tomar agora?",
         opt(
           "decisao_encruzilhada.p1.0",
           "Ficar no seguro que incomoda ou arriscar o novo",
@@ -708,7 +708,7 @@ export const PROFILES: ProfileDef[] = [
       ),
       q(
         "decisao_encruzilhada.p4",
-        "Se você pudesse pedir uma coisa para as cartas agora:",
+        "Se pudesse pedir uma coisa às cartas, o que seria?",
         opt(
           "decisao_encruzilhada.p4.0",
           "Mostrar o custo oculto de continuar onde estou",
@@ -716,7 +716,7 @@ export const PROFILES: ProfileDef[] = [
           1,
           1,
           { 13: 2, 16: 2, 15: 2 },
-          "enxergar quanto custa ficar parado(a)",
+          "enxergar quanto custa adiar essa decisão",
         ),
         opt(
           "decisao_encruzilhada.p4.1",
@@ -789,7 +789,7 @@ export const PROFILES: ProfileDef[] = [
         "Onde você sente esse bloqueio bater mais forte?",
         opt(
           "autoconhecimento_bloqueio.p2.0",
-          "Quando algo começa a dar certo, eu mesmo(a) travo",
+          "Quando algo começa a dar certo, eu travo",
           1,
           -1,
           1,

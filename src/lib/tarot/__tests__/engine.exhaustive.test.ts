@@ -248,12 +248,15 @@ describe("assets e auditoria estática", () => {
     for (let id = 0; id <= 21; id++) {
       expect(existsSync(join(ROOT, `public/leitura/cards/${id}.jpg`))).toBe(true);
     }
+    for (const cue of ["shuffle", "draw", "flip", "chime"]) {
+      expect(statSync(join(ROOT, "public/leitura/sfx/" + cue + ".mp3")).size).toBeGreaterThan(1000);
+    }
     expect(existsSync(join(ROOT, "public/leitura/talk.mp4"))).toBe(true);
     expect(existsSync(join(ROOT, "public/leitura/shuffle.mp4"))).toBe(true);
     expect(existsSync(join(ROOT, "public/leitura/deal.mp4"))).toBe(true);
   });
 
-  it("não usa áudio sintetizado nem chamadas de IA no código do jogo", () => {
+  it("mantém os efeitos gravados e evita chamadas de IA e osciladores no jogo", () => {
     const files = walkFiles(join(ROOT, "src")).filter(
       (file) =>
         /\.(ts|tsx|js|jsx|css)$/.test(file) && !file.includes("/__tests__/"),
@@ -286,3 +289,4 @@ describe("assets e auditoria estática", () => {
     }
   });
 });
+

@@ -1,6 +1,6 @@
 import { drawDeterministicSpread } from "./engine";
-import { composeNarrative } from "./narrative";
-import { findOption, getProfile } from "./questions";
+import { buildCardReading, buildFinalSynthesis, composeNarrative } from "./narrative";
+import { getProfile } from "./questions";
 import type {
   AnswerIds,
   CardBoosts,
@@ -15,7 +15,14 @@ export function buildVector(
   answerIds: AnswerIds,
 ): PlayerStateVector {
   const profile = getProfile(profileId);
-  const options = answerIds.map((id) => findOption(profile, id));
+  if (answerIds.length !== profile.questions.length) {
+    throw new RangeError("Responda às quatro perguntas antes de tirar as cartas.");
+  }
+  const options = profile.questions.map((question, index) => {
+    const option = question.options.find((item) => item.id === answerIds[index]);
+    if (!option) throw new RangeError(`Resposta inválida para a pergunta ${index + 1}.`);
+    return option;
+  });
   const cardBoosts: CardBoosts = {};
   let tensao = 0;
   let agencia = 0;
@@ -40,21 +47,39 @@ export function buildVector(
   return { tensao, agencia, clareza, subperfil, eixoDor, cardBoosts, mirrorPhrases };
 }
 
-export function runReading(params: {
+type ReadingInput = {
   profileId: ProfileId;
   answerIds: AnswerIds;
-  pickedFanIndices: FanIndices;
   seedInput?: string | number;
-}): ReadingResult {
+};
+
+function draw(params: ReadingInput & { pickedFanIndices: number[] }) {
   const profile = getProfile(params.profileId);
   const vector = buildVector(params.profileId, params.answerIds);
-  const spread = drawDeterministicSpread({
-    profileId: params.profileId,
-    answerIds: params.answerIds,
-    pickedFanIndices: params.pickedFanIndices,
-    vector,
-    seedInput: params.seedInput,
-  });
+  const spread = drawDeterministicSpread({ ...params, vector });
+  return { profile, vector, spread };
+}
+
+/** Recebe o histórico de toques em ordem, incluindo a carta recém-virada. */
+export function readNextCard(params: ReadingInput & { pickedFanIndices: number[] }) {
+  const picks = params.pickedFanIndices;
+  if (new Set(picks).size !== picks.length) {
+    throw new RangeError("Esta carta já saiu do leque.");
+  }
+  const { profile, vector, spread } = draw(params);
+  return {
+    spread,
+    cardReadings: spread.map((card, index) =>
+      buildCardReading(card, index, profile, vector, spread[index - 1]),
+    ),
+    finalSynthesis: spread.length === 3 ? buildFinalSynthesis(spread, profile, vector) : "",
+  };
+}
+
+export function runReading(
+  params: ReadingInput & { pickedFanIndices: FanIndices },
+): ReadingResult {
+  const { profile, vector, spread } = draw(params);
   const narrative = composeNarrative({ profile, vector, spread });
   const reversedCount = spread.filter((item) => item.orientacao === "invertida").length;
 

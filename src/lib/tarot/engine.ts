@@ -3,36 +3,45 @@ import { fnv1a32, mulberry32 } from "./prng";
 import type {
   AnswerIds,
   DrawnCard,
-  FanIndices,
   MajorArcanaMeta,
   Orientacao,
   PlayerStateVector,
   ProfileId,
 } from "./types";
 
+export const FAN_SIZE = 11;
+
 export function drawDeterministicSpread(params: {
   profileId: string;
   answerIds: AnswerIds;
-  pickedFanIndices: FanIndices;
+  pickedFanIndices: readonly number[];
   vector: Pick<PlayerStateVector, "tensao" | "agencia" | "clareza" | "cardBoosts">;
   seedInput?: string | number;
   deck?: MajorArcanaMeta[];
 }): DrawnCard[] {
   const deck = params.deck ?? DECK;
+  if (params.pickedFanIndices.length < 1 || params.pickedFanIndices.length > 3) {
+    throw new RangeError("Escolha de uma a três cartas.");
+  }
   const seedKey = [
     params.profileId,
     params.answerIds.join("|"),
-    params.pickedFanIndices.join(","),
     String(params.seedInput ?? "padrao"),
   ].join("::");
 
-  const rng = mulberry32(fnv1a32(seedKey));
   const chosen: DrawnCard[] = [];
   const usedIds = new Set<number>();
   let reversedCount = 0;
 
-  for (let slot = 0; slot < 3; slot++) {
+  for (const [slot, fanIndex] of params.pickedFanIndices.entries()) {
+    if (!Number.isInteger(fanIndex) || fanIndex < 0 || fanIndex >= FAN_SIZE) {
+      throw new RangeError("Posição inválida no leque.");
+    }
+    // Apenas escolhas anteriores podem influenciar a mesa deste turno.
+    const prefix = params.pickedFanIndices.slice(0, slot).join(",");
+    const rng = mulberry32(fnv1a32(`${seedKey}::${prefix}`));
     const candidates = deck.filter((card) => !usedIds.has(card.id));
+    if (!candidates.length) throw new RangeError("Baralho insuficiente para a tiragem.");
     const tensionLocked =
       slot === 2 &&
       chosen[0].card.polaridade === "tensao" &&
@@ -67,17 +76,14 @@ export function drawDeterministicSpread(params: {
     });
 
     scored.sort((a, b) => b.weight - a.weight);
-    const topPool = scored.slice(0, 8);
-    const total = topPool.reduce((acc, item) => acc + item.weight, 0);
-    let pick = rng() * total;
-    let selected = topPool[0].card;
-    for (const item of topPool) {
-      pick -= item.weight;
-      if (pick <= 0) {
-        selected = item.card;
-        break;
-      }
+    // Cada posição aponta para um arcano diferente. Embaralhar os melhores
+    // escores evita que a posição da esquerda receba sempre o de maior peso.
+    const fan = scored.slice(0, FAN_SIZE);
+    for (let i = fan.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [fan[i], fan[j]] = [fan[j], fan[i]];
     }
+    const selected = fan[fanIndex % fan.length].card;
 
     const revProb = Math.min(
       0.42,
@@ -86,8 +92,9 @@ export function drawDeterministicSpread(params: {
         0.26 + params.vector.tensao * 0.03 - params.vector.clareza * 0.02,
       ),
     );
+    const orientationRoll = mulberry32(fnv1a32(`${seedKey}::${prefix}::${fanIndex}`))();
     const orientacao: Orientacao =
-      reversedCount < 2 && rng() < revProb ? "invertida" : "normal";
+      reversedCount < 2 && orientationRoll < revProb ? "invertida" : "normal";
     if (orientacao === "invertida") reversedCount += 1;
 
     usedIds.add(selected.id);

@@ -1,32 +1,27 @@
 # Mesa de Tarot
 
-Jogo cinematográfico de tarot em tela cheia, em português do Brasil. A leitura é 100% determinística: perguntas, cartas escolhidas no leque e uma semente opcional (`/?semente=42`) definem as três cartas e o texto. Nada é gerado por modelo enquanto a tiragem roda.
+Jogo de cartas em português para celular e computador. Você escolhe um dos seis temas, responde a quatro perguntas e toca no baralho para embaralhar. Há onze cartas no leque e três posições na mesa.
 
-## Rodar
+## Como jogar
 
-```bash
-npm install
-npm run dev
-```
+1. Toque em uma carta ou arraste-a para cima. Ela fica de costas na mesa.
+2. Toque na carta colocada para virá-la. A leitura aparece junto da ilustração. Toque na imagem para ampliá-la.
+3. Escolha a próxima carta quando quiser. Uma carta aberta pode ser revista a qualquer momento.
+4. Depois da terceira carta, abra a síntese. Você pode rever as três interpretações ou iniciar uma nova tiragem.
 
-Abra http://localhost:8080. O jogo começa em silêncio.
+As teclas Tab, Enter e Espaço também permitem jogar. O botão de ondas controla a voz e o alto-falante controla os efeitos. A narração usa o recurso de fala do navegador com preferência por português do Brasil. O timbre depende das vozes disponíveis no aparelho. Se faltar uma voz compatível, a leitura segue em texto. Os quatro efeitos de cartas e sino estão em `public/leitura/sfx/`. O jogo não reproduz os vídeos antigos de fundo.
 
-## GitHub Pages
+## Motor
 
-```bash
-npm run build:pages
-```
+A leitura é determinística. O tema, as quatro respostas, a semente opcional (`/?semente=42`) e as posições tocadas até cada virada definem o resultado. `readNextCard` só calcula as cartas efetivamente viradas. A síntese só é gerada após a terceira. A mudança no sorteio pode produzir outras cartas para sementes de versões anteriores.
 
-A saída fica em `dist-pages/` com base `/tarot-table/`. O workflow `.github/workflows/pages.yml` publica no push da `main`.
+## Desenvolvimento
 
-## Testes
+Use Node 22 atualizado ou mais recente. Execute `npm ci` e `npm run dev` e abra [localhost:8080](http://localhost:8080).
 
-```bash
-npm test
-npm run typecheck
-npm run test:e2e
-npm run build
-npm run build:pages
-```
+- `npm test` verifica os 486 caminhos com duas sementes, as combinações de cartas e a integridade de cada etapa.
+- `npm run typecheck` verifica os tipos.
+- `npm run test:e2e` percorre os seis temas no computador e no celular com uma voz de teste e verifica arraste e revisão. Para os testes de navegador instale o Chromium com `npx playwright install chromium`.
+- `npm run build:pages` gera `dist-pages/` com a base `/tarot-table/`. Em seguida, `npm run test:pages` verifica o jogo e os arquivos nessa subpasta.
 
-`npm test` percorre os 486 caminhos da árvore de perguntas, confere determinismo, espelhamento das respostas e a auditoria de áudio/IA.
+O fluxo em `.github/workflows/pages.yml` tenta publicar os envios para `main`. A publicação depende de o GitHub Pages estar habilitado para GitHub Actions nas configurações do repositório.
