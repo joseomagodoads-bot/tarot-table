@@ -1,3 +1,5 @@
+import { assetUrl } from "@/lib/asset-url";
+
 type TarotCardProps = {
   card?: number;
   faceUp?: boolean;
@@ -36,13 +38,13 @@ export function TarotCard({
     <>
       <span className="tarot-card-inner">
         <span className="tarot-face back">
-          <img src="/leitura/card-back.jpg" alt="" />
+          <img src={assetUrl("leitura/card-back.jpg")} alt="" />
         </span>
         <span className="tarot-face front">
           {typeof card === "number" ? (
-            <img src={`/leitura/cards/${card}.jpg`} alt="" />
+            <img src={assetUrl(`leitura/cards/${card}.jpg`)} alt="" />
           ) : (
-            <img src="/leitura/card-back.jpg" alt="" />
+            <img src={assetUrl("leitura/card-back.jpg")} alt="" />
           )}
         </span>
       </span>

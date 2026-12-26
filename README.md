@@ -11,6 +11,14 @@ npm run dev
 
 Abra http://localhost:8080. Para repetir a mesma ordem de embaralhamento, use `?semente=42`.
 
+## GitHub Pages
+
+```bash
+npm run build:pages
+```
+
+O site estático sai em `dist-pages/` com base `/tarot-table/`. Depois do merge na `main`, o workflow publica em https://joseomagodoads-bot.github.io/tarot-table/.
+
 ## O ritual
 
 1. Introdução

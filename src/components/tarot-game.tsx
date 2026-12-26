@@ -4,6 +4,7 @@ import { THEMES, getTheme } from "@/data/themes";
 import { playSample, playTone, unlockAudio } from "@/game/audio";
 import { createInitialState, reduceGame, type GameEvent, type GameState } from "@/game/state-machine";
 import type { ThemeId } from "@/game/types";
+import { assetUrl } from "@/lib/asset-url";
 import { DialogueBox } from "./dialogue-box";
 import { TarotCard } from "./tarot-card";
 
@@ -18,11 +19,18 @@ function portraitFor(phase: GameState["phase"], speaking: boolean): Portrait {
 }
 
 function portraitSrc(portrait: Portrait): string {
-  if (portrait === "scene") return "/leitura/scene.jpg";
-  if (portrait === "speak") return "/leitura/face-speak.jpg";
-  if (portrait === "smile") return "/leitura/face-smile.jpg";
-  if (portrait === "down") return "/leitura/face-down.jpg";
-  return "/leitura/face-look.jpg";
+  if (portrait === "scene") return assetUrl("leitura/scene.jpg");
+  if (portrait === "speak") return assetUrl("leitura/face-speak.jpg");
+  if (portrait === "smile") return assetUrl("leitura/face-smile.jpg");
+  if (portrait === "down") return assetUrl("leitura/face-down.jpg");
+  return assetUrl("leitura/face-look.jpg");
+}
+
+if (typeof document !== "undefined") {
+  document.documentElement.style.setProperty(
+    "--card-back",
+    `url("${assetUrl("leitura/card-back.jpg")}")`,
+  );
 }
 
 function readSeed(): number {
@@ -84,7 +92,7 @@ export function TarotGame() {
     }
     setDialogue(shuffleAside(state.seed));
     setShuffleTick(0);
-    shuffleAudio.current = playSample("/leitura/sfx-shuffle.mp3", soundOn, 0.28, true);
+    shuffleAudio.current = playSample(assetUrl("leitura/sfx-shuffle.mp3"), soundOn, 0.28, true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration = reduced ? 400 : 2800;
     const tick = window.setInterval(() => setShuffleTick((value) => value + 1), 180);
@@ -129,7 +137,7 @@ export function TarotGame() {
 
   function pickCard(card: number) {
     if (state.picks.some((pick) => pick.card === card) || state.picks.length >= 3) return;
-    playSample("/leitura/sfx-place.mp3", soundOn, 0.5);
+    playSample(assetUrl("leitura/sfx-place.mp3"), soundOn, 0.5);
     playTone("click", soundOn);
     dispatch({ type: "PUXAR_CARTA", card });
   }
@@ -137,7 +145,7 @@ export function TarotGame() {
   function revealCurrent() {
     if (state.phase !== "revelacao" || !state.reading || !awaitingFlip) return;
     playTone("flip", soundOn);
-    playSample("/leitura/sfx-place.mp3", soundOn, 0.45);
+    playSample(assetUrl("leitura/sfx-place.mp3"), soundOn, 0.45);
     setAwaitingFlip(false);
     setDialogue(state.reading.cards[state.revealIndex].speech);
   }
@@ -187,8 +195,8 @@ export function TarotGame() {
             <video
               ref={videoRef}
               className="reader-media"
-              src="/leitura/shuffle.mp4"
-              poster="/leitura/face-down.jpg"
+              src={assetUrl("leitura/shuffle.mp4")}
+              poster={assetUrl("leitura/face-down.jpg")}
               muted
               playsInline
               loop
@@ -197,7 +205,7 @@ export function TarotGame() {
             <video
               ref={videoRef}
               className="reader-media"
-              src="/leitura/talk.mp4"
+              src={assetUrl("leitura/talk.mp4")}
               poster={portraitSrc(portrait)}
               muted
               playsInline
