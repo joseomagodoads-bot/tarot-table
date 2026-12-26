@@ -3,6 +3,15 @@ import { assetUrl } from "@/lib/tarot/assets";
 
 type Cue = "shuffle" | "draw" | "flip" | "chime";
 
+// An embedded browser may expose a media API but reject individual calls.
+function optionalMedia<T>(operation: () => T): T | undefined {
+  try {
+    return operation();
+  } catch {
+    return undefined;
+  }
+}
+
 function preferredVoice(voices: SpeechSynthesisVoice[]) {
   const score = (v: SpeechSynthesisVoice) =>
     (/^pt[-_]BR/i.test(v.lang) ? 100 : 0) +
@@ -37,24 +46,24 @@ export function useTableAudio() {
     window.clearTimeout(watchdog.current);
     if (current.current) {
       current.current = null;
-      window.speechSynthesis?.cancel();
+      optionalMedia(() => window.speechSynthesis?.cancel());
     }
     setActiveLine("");
   }
 
   function stopEffects() {
-    clips.current.forEach((audio) => audio.pause());
+    clips.current.forEach((audio) => optionalMedia(() => audio.pause()));
   }
 
   useEffect(() => {
-    window.speechSynthesis?.getVoices();
+    optionalMedia(() => window.speechSynthesis?.getVoices());
     // Preload the four short cues once, ready for the first user gesture.
     for (const cue of ["shuffle", "draw", "flip", "chime"] as const) {
-      if (!clips.current.has(cue))
-        clips.current.set(
-          cue,
-          new Audio(assetUrl("leitura/sfx/" + cue + ".mp3")),
-        );
+      if (clips.current.has(cue)) continue;
+      const clip = optionalMedia(
+        () => new Audio(assetUrl("leitura/sfx/" + cue + ".mp3")),
+      );
+      if (clip) clips.current.set(cue, clip);
     }
     function background() {
       if (document.hidden) {
@@ -86,13 +95,14 @@ export function useTableAudio() {
       window.clearTimeout(hide.current);
       hide.current = window.setTimeout(() => setWarning(""), 4500);
     }
-    const synth = window.speechSynthesis;
+    const synth = optionalMedia(() => window.speechSynthesis);
     if (!synth || !window.SpeechSynthesisUtterance) return unavailable();
-    const voices = synth.getVoices();
+    const voices = optionalMedia(() => synth.getVoices());
+    if (!voices) return unavailable();
     const selected = preferredVoice(voices);
     if (voices.length && !selected) return unavailable();
     const lines = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [text];
-    function next() {
+    const next = () => {
       if (id !== ticket.current) return;
       window.clearTimeout(watchdog.current);
       const line = lines.shift()?.trim();
@@ -101,27 +111,36 @@ export function useTableAudio() {
         setActiveLine("");
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(line);
-      current.current = utterance;
-      utterance.lang = selected?.lang || "pt-BR";
-      if (selected) utterance.voice = selected;
-      utterance.rate = 0.98;
-      utterance.pitch = 0.98;
-      utterance.onstart = () => {
-        if (ticket.current !== id) return;
-        window.clearTimeout(watchdog.current);
-        setActiveLine(line);
-      };
-      utterance.onend = next;
-      utterance.onerror = unavailable;
-      watchdog.current = window.setTimeout(unavailable, 5000);
       try {
+        const utterance = new SpeechSynthesisUtterance(line);
+        current.current = utterance;
+        utterance.lang = selected?.lang || "pt-BR";
+        if (selected) utterance.voice = selected;
+        utterance.rate = 0.98;
+        utterance.pitch = 0.98;
+        utterance.onstart = () => {
+          if (ticket.current !== id || current.current !== utterance) return;
+          window.clearTimeout(watchdog.current);
+          // Some engines never fire onend after an interruption.
+          watchdog.current = window.setTimeout(
+            unavailable,
+            Math.max(10000, line.length * 180),
+          );
+          setActiveLine(line);
+        };
+        utterance.onend = () => {
+          if (current.current === utterance) next();
+        };
+        utterance.onerror = () => {
+          if (current.current === utterance) unavailable();
+        };
+        watchdog.current = window.setTimeout(unavailable, 5000);
         if (synth.paused) synth.resume();
         synth.speak(utterance);
       } catch {
         unavailable();
       }
-    }
+    };
     next();
   }
 
@@ -129,10 +148,16 @@ export function useTableAudio() {
     if (!enabled || document.hidden) return;
     const clip = clips.current.get(cue);
     if (!clip) return;
-    clip.volume = cue === "chime" ? 0.3 : 0.58;
-    clip.currentTime = 0;
-    void clip.play().catch(() => {
-      /* Text and card gestures stay available. */
+    optionalMedia(() => {
+      clip.volume = cue === "chime" ? 0.3 : 0.58;
+    });
+    if (clip.readyState > 0)
+      optionalMedia(() => {
+        clip.currentTime = 0;
+      });
+    const playing = optionalMedia(() => clip.play());
+    void playing?.catch(() => {
+      /* A blocked sound must not block a turn. */
     });
   }
 

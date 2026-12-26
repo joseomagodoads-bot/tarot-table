@@ -1337,3 +1337,17 @@ body,
     animation: none !important;
   }
 }
+
+@media (max-width: 740px), (max-height: 630px) {
+  .tarot .interpretation .gold,
+  .tarot .summary > .gold {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 0 0 3px #edca8c,
+      inset 0 0 0 4px #a1743f,
+      0 6px 14px #17090a;
+  }
+}

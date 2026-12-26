@@ -85,7 +85,6 @@ export function TarotGame() {
   const { spread, cardReadings, finalSynthesis } = result;
   const audio = useTableAudio();
   const zoom = useRef<HTMLDialogElement>(null);
-  const timer = useRef<number | undefined>(undefined);
   const board = step === "table" || step === "turn";
   const conversation =
     step === "intro" || step === "themes" || step === "question";
@@ -101,12 +100,27 @@ export function TarotGame() {
   const question = profile.questions[answers.length];
   const readingTitle = current?.card.nome;
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (step !== "shuffle") return;
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    )?.matches;
+    const timeout = window.setTimeout(
+      () => {
+        setSession((prev) =>
+          prev.step === "shuffle"
+            ? { ...prev, step: "table", line: invitation(0) }
+            : prev,
+        );
+      },
+      reduced ? 150 : 1320,
+    );
+    return () => window.clearTimeout(timeout);
+  }, [step]);
   function go(
     changes: Partial<Session> & { step: Step; line: string },
     say = changes.line,
   ) {
-    window.clearTimeout(timer.current);
     setSession({ ...session, ...changes });
     audio.tell(say);
   }
@@ -154,16 +168,6 @@ export function TarotGame() {
   function shuffle() {
     audio.play("shuffle");
     go({ step: "shuffle", line: "" }, invitation(0));
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 150
-      : 1320;
-    timer.current = window.setTimeout(() => {
-      setSession((prev) =>
-        prev.step === "shuffle"
-          ? { ...prev, step: "table", line: invitation(0) }
-          : prev,
-      );
-    }, delay);
   }
   function pick(index: number) {
     if (step !== "table" || picks.includes(index) || picks.length >= 3) return;

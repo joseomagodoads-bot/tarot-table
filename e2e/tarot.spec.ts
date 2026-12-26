@@ -261,3 +261,47 @@ test("silenciar a voz é independente dos efeitos e reiniciar limpa a tiragem", 
   await expect(page.getByTestId("card-fan")).toBeHidden();
   await expect(page.getByTestId("reading-card")).toBeHidden();
 });
+test("bloqueio de áudio e toque curto não interrompem a tiragem", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?semente=42");
+  const byId = (id: string) => page.getByTestId(id);
+  await byId("sit-down").click();
+  await byId("theme-amor_indefinido").click();
+  for (let i = 0; i < 4; i++)
+    await byId("question-choices").getByRole("button").first().click();
+
+  await page.evaluate(() => {
+    const blocked = () => {
+      throw new DOMException("Áudio bloqueado", "NotAllowedError");
+    };
+    window.speechSynthesis.getVoices = blocked;
+    HTMLMediaElement.prototype.play = blocked;
+    HTMLMediaElement.prototype.pause = blocked;
+  });
+  await byId("shuffle-deck").click();
+  const card = byId("fan-card-4");
+  await onScreen(card);
+  // Synthetic pointer events do not register a native active pointer.
+  await card.evaluate((el) => {
+    el.setPointerCapture = () => {};
+  });
+  const touch = {
+    pointerId: 2,
+    pointerType: "touch",
+    isPrimary: true,
+    button: 0,
+    clientX: 100,
+  };
+  await card.dispatchEvent("pointerdown", { ...touch, clientY: 530 });
+  await card.dispatchEvent("pointermove", { ...touch, clientY: 516 });
+  await card.dispatchEvent("pointerup", { ...touch, clientY: 516 });
+  await byId("slot-0").click();
+  await onScreen(byId("continue-reading"));
+  await byId("continue-reading").click();
+  await expect(byId("fan-card-4")).toHaveCount(0);
+  await expect(byId("fan-card-2")).toBeEnabled();
+  await byId("reset-reading").click();
+  await expect(byId("theme-choices")).toBeVisible();
+});

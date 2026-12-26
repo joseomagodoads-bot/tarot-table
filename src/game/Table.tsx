@@ -75,7 +75,7 @@ export function Table({
     from.current = null;
     end.focus({ preventScroll: true });
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
       !end.animate
     )
       return;
@@ -119,14 +119,18 @@ export function Table({
       y: event.clientY,
       moved: false,
     };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    try {
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    } catch {
+      hand.current = null; // The ordinary click is still available.
+    }
   }
   function move(event: PointerEvent<HTMLButtonElement>) {
     const state = hand.current;
     if (!state || state.id !== event.pointerId) return;
     const dx = event.clientX - state.x;
     const dy = event.clientY - state.y;
-    if (!state.moved && Math.hypot(dx, dy) < 7) return;
+    if (!state.moved && Math.hypot(dx, dy) < 12) return;
     state.moved = true;
     const button = event.currentTarget;
     button.classList.add("held");
@@ -138,7 +142,7 @@ export function Table({
       "px,0) rotate(" +
       Math.max(-14, Math.min(14, dx * 0.09)) +
       "deg) scale(1.16)";
-    target.current?.classList.toggle("over", dy < -32);
+    target.current?.classList.toggle("over", dy <= -20);
   }
   function finish(
     event: PointerEvent<HTMLButtonElement>,
@@ -153,8 +157,13 @@ export function Table({
     target.current?.classList.remove("over");
     button.classList.remove("held");
     button.style.removeProperty("transform");
-    cancelClick.current = state.moved || aborted;
-    if (!aborted && state.moved && state.y - event.clientY > 32) {
+    const rise = state.y - event.clientY;
+    const near = Math.hypot(state.x - event.clientX, rise) < 20;
+    // Touch browsers may omit click even for a small finger movement.
+    // A click from a keyboard or assistive device is handled separately.
+    const tap = event.pointerType === "touch" && near;
+    cancelClick.current = aborted || tap || (state.moved && !near);
+    if (!aborted && (tap || rise >= 20)) {
       from.current = rect;
       pick(index);
     }
