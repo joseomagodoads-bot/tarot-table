@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ReadingScene } from "@/components/reading-scene";
+import { TarotGame } from "@/game/TarotGame";
 
-export const Route = createFileRoute("/")({ component: ReadingScene });
+export const Route = createFileRoute("/")({ component: TarotGame });
