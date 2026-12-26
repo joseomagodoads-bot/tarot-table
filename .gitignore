@@ -3,8 +3,11 @@ node_modules
 .env
 .env.*
 dist
+dist-pages
 screenshots
 artifacts
+test-results
+playwright-report
 .grok
 *.log
 .DS_Store
